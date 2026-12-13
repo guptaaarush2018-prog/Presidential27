@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { federalTax, takeHomeMonthly, simulate } from '../js/money.js';
+import { federalTax, takeHomeMonthly, simulate, startWindow } from '../js/money.js';
 const near = (a, b) => assert.ok(Math.abs(a - b) < .01, `${a} vs ${b}`);
 const person = { savings: 5000, bills: 2000, otherIncome: 0, layoffMonth: 0, currentPay: 40000, stateRate: 0, benefit: 0, benefitMonths: 0, healthCost: 0 };
 
@@ -34,4 +34,39 @@ test('training before the layoff leaves fewer months without pay', () => {
 test('a new job that does not cover the bills still runs out', () => {
   const r = simulate({ ...person, bills: 3500 }, { trainMonths: 0, cost: 0, searchMonths: 0, startPay: 40000 });
   assert.ok(r.monthlyAfter < 0); assert.ok(r.runOut > 1);
+});
+
+// $40,000 with no state tax takes home $2,860 a month, so bills of $2,000 leave $860.
+const employed = { ...person, savings: 2000, layoffMonth: 6 };
+test('start deadline, worked by hand', () => {
+  // By month 6 savings are 2,000 + 6 x 860 = 7,160, which covers 3 months without pay.
+  // 4 months of training + 2 of searching started after d months ends at d + 6, so d + 6 - 6 <= 3 gives d = 3, month 4.
+  const w = startWindow(employed, { trainMonths: 4, cost: 0, searchMonths: 2, startPay: 40000 });
+  assert.equal(w.startBy, 4); assert.equal(w.startFrom, 1);
+});
+test('a course fee bigger than savings means saving first', () => {
+  // 3,500 fee: 2,000 + 860 - 3,500 < 0 in month 1, 2,000 + 1,720 - 3,500 > 0 in month 2.
+  const w = startWindow(employed, { trainMonths: 1, cost: 3500, searchMonths: 1, startPay: 40000 });
+  assert.equal(w.startFrom, 2);
+});
+test('no deadline when starting pay cannot cover the bills', () => {
+  const w = startWindow({ ...employed, bills: 2800 }, { trainMonths: 0, cost: 0, searchMonths: 1, startPay: 30000 });
+  assert.equal(w.payCovers, false); assert.equal(w.startBy, null);
+});
+test('no deadline when every start month falls short', () => {
+  const w = startWindow({ ...employed, savings: 0, layoffMonth: 1 }, { trainMonths: 9, cost: 5000, searchMonths: 3, startPay: 40000 });
+  assert.equal(w.startBy, null); assert.ok(w.bestGap > 0);
+});
+test('1,000 random plans: the deadline is safe, the next month is not, and no month between fails', () => {
+  let seed = 7; const rnd = n => (seed = (seed * 16807) % 2147483647) % n;
+  let checked = 0;
+  for (let i = 0; i < 1000; i++) {
+    const p = { savings: rnd(20000), bills: 1500 + rnd(1500), otherIncome: rnd(800), layoffMonth: rnd(19), currentPay: 28000 + rnd(30000), stateRate: rnd(7) / 100, benefit: rnd(1800), benefitMonths: rnd(7), healthCost: rnd(400) };
+    const c = { trainMonths: rnd(13), cost: rnd(8000), searchMonths: rnd(5), startPay: 30000 + rnd(35000) };
+    const w = startWindow(p, c); if (!w.startBy) continue; checked++;
+    const ok = m => simulate(p, c, m - 1, 90).runOut === null;
+    for (let m = w.startFrom; m <= w.startBy; m++) assert.ok(ok(m), JSON.stringify({ p, c, w, m }));
+    if (!w.noRush) assert.ok(!ok(w.startBy + 1));
+  }
+  assert.ok(checked > 200);
 });

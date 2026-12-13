@@ -1,4 +1,4 @@
-import { simulate, NO_WAGE_TAX } from './money.js';
+import { simulate, startWindow, NO_WAGE_TAX } from './money.js';
 import { PLANS, AVOID, STRENGTHS } from './careers.js';
 import { skillFit, textFit, blend, decodeVectors, MODEL } from './match.js';
 
@@ -71,7 +71,7 @@ function chart(r, code) {
     s += `<circle cx="${x(p.m)}" cy="${y(p.balance)}" r="6" fill="#A8201A" stroke="#fff" stroke-width="2"/>`;
   }
   s += `<line class="cross" y1="${T}" y2="${B}" stroke="#50646D" visibility="hidden"/>`;
-  const label = r.runOut ? `Savings run out in month ${r.runOut}. Lowest balance ${usd(r.lowest)} in month ${r.lowestMonth}.` : `Savings never run out. Lowest balance ${usd(r.lowest)} in month ${r.lowestMonth}.`;
+  const label = r.runOut ? `Savings run out in month ${r.runOut}. Lowest balance ${usd(r.lowest)} in month ${r.lowestMonth}.` : `Savings do not run out in ${HORIZON} months. Lowest balance ${usd(r.lowest)} in month ${r.lowestMonth}.`;
   return `<div class="chart" data-chart="${code}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">${s}</svg><div class="tip" hidden></div></div>`;
 }
 
@@ -95,31 +95,50 @@ function exposureNote(c) {
   return d < -.15 ? 'Less exposed to AI than your job now.' : d > .15 ? 'More exposed to AI than your job now.' : 'About as exposed to AI as your job now, so it may not be safer.';
 }
 
+const verb = c => planFor(c).trainMonths ? 'Start' : 'Apply';
+
+// The sign shows the deadline. It does not change when someone looks at a different scenario.
+function deadline(c, w) {
+  if (w.noRush) return ['ok', 'Your savings give you time'];
+  if (w.startBy) return ['out', `${verb(c)} by month ${w.startBy}`];
+  return ['out', w.payCovers ? `${usd(Math.ceil(w.bestGap / 10) * 10)} short` : 'Pay is below your bills'];
+}
+
+function deadlineNote(c, w, person) {
+  const act = planFor(c).trainMonths ? 'start training' : 'start applying';
+  const end = person.layoffMonth ? `If your pay stopped after month ${person.layoffMonth}` : 'With no paycheck now';
+  if (!w.payCovers) return 'Starting pay here would not cover your bills, so no start date makes this work without lower bills or other income.';
+  if (w.noRush) return `${end}, you could wait two years or more to ${act} and still not run out.`;
+  if (!w.startBy) return `${end}, no start date would keep you above zero. The closest is month ${w.bestStart}, and you would still need ${usd(w.bestGap)} more from savings, aid or lower bills.`;
+  return `${end}, month ${w.startBy} is the last month you could ${act} without running out of money.` +
+    (w.startFrom > 1 ? ` Your savings can't cover the course fee until month ${w.startFrom}, so start between months ${w.startFrom} and ${w.startBy}.` : '');
+}
+
 function card({ c, gaps, match, fit }, person, open) {
-  const plan = planFor(c), now = simulate(person, plan, 0, HORIZON), later = simulate(person, plan, person.layoffMonth, HORIZON);
-  const r = start === 'now' ? now : later, other = start === 'now' ? later : now;
-  const same = person.layoffMonth === 0;
-  const when = x => x.runOut ? `run out in month ${x.runOut}` : `last all ${HORIZON} months`;
-  const otherText = same ? '' : start === 'now'
-    ? `If you waited for the layoff to start, your savings would ${when(other)}.`
-    : `If you started now instead, your savings would ${when(other)}.`;
+  const plan = planFor(c), w = startWindow(person, plan);
+  const last = (w.startBy ?? w.bestStart) - 1;
+  const delay = { now: 0, last, later: person.layoffMonth }[start];
+  const r = simulate(person, plan, delay, HORIZON);
+  const [tone, sign] = deadline(c, w);
   const after = r.monthlyAfter < 0
     ? `Starting pay would fall ${usd(-r.monthlyAfter)} a month short of your bills.`
     : `Starting pay would cover your bills with ${usd(r.monthlyAfter)} a month left.`;
   const phases = [...new Set(r.months.map(m => m.phase))];
   const html = `<article class="career" data-code="${c.code}">
     <div class="sign"><div><h3>${PLANS[c.code].name}</h3><p>${PLANS[c.code].how}</p></div>
-      <p class="panel ${r.runOut ? 'out' : 'ok'}">${r.runOut ? `Money runs out in month ${r.runOut}` : 'Your savings last'}</p></div>
+      <p class="panel ${tone}">${sign}</p></div>
     <div class="body">
+      <p class="lead">${deadlineNote(c, w, person)}</p>
       <dl class="facts">
         <div><dt>Starting pay, per year</dt><dd>${usd(plan.startPay)}</dd></div>
         <div><dt>Extra money you'd need</dt><dd>${r.gap ? usd(r.gap) : 'None'}</dd></div>
-        <div><dt>Months without a paycheck</dt><dd>${r.joblessMonths}</dd></div>
+        <div><dt>Savings run out</dt><dd>${r.runOut ? `Month ${r.runOut}` : 'No'}</dd></div>
         <div><dt>${match ? 'Match, skills and words' : 'Skill overlap'}</dt><dd>${Math.round(fit * 100)}%</dd></div>
       </dl>
+      <p class="chart-title">Savings left if you ${plan.trainMonths ? 'start training' : 'start applying'} in month ${delay + 1}</p>
       ${chart(r, c.code)}
       <ul class="key" aria-label="Savings left, by stage">${phases.map(p => `<li><i style="background:${PHASE[p][1]}"></i>${PHASE[p][0]}</li>`).join('')}</ul>
-      <p class="note">${after} ${otherText}</p>
+      <p class="note">${after}</p>
       <p class="note">${exposureNote(c)}${gaps.length ? ` Skills to build: ${gaps.slice(0, 3).join(', ').toLowerCase()}.` : ''}</p>
       ${match ? `<p class="note">Your words came closest to this official task: "${esc(match)}"</p>` : ''}
       <details data-d="edit" ${open.has(c.code + 'edit') ? 'open' : ''}><summary>Use a real program's numbers</summary>
@@ -133,20 +152,23 @@ function card({ c, gaps, match, fit }, person, open) {
       </details>
       <p class="note"><a href="https://www.onetonline.org/link/summary/${c.code}" target="_blank" rel="noopener">Read the official job profile</a></p>
     </div></article>`;
-  return { html, r, now, later, plan, c };
+  return { html, r, w, plan, c };
 }
 
 function weekStep(cards) {
   if (!cards.length) return '';
   const link = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
   const jobCenter = link('https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx', 'Find your nearest American Job Center');
-  const best = [...cards].sort((a, b) => a.r.gap - b.r.gap || b.r.monthlyAfter - a.r.monthlyAfter)[0];
+  const best = [...cards].sort((a, b) => (b.w.startBy ?? 0) - (a.w.startBy ?? 0) || b.w.payCovers - a.w.payCovers || a.w.bestGap - b.w.bestGap)[0];
   const name = PLANS[best.c.code].name.replace(/^[A-Z](?=[a-z])/, l => l.toLowerCase());
   let text;
   if (best.c.code === '47-2111.00') text = `Look up one electrician apprenticeship near you and write down when it takes applications. ${link('https://www.apprenticeship.gov/apprenticeship-job-finder', 'Search apprenticeships')}.`;
   else if (best.plan.cost === 0) text = `Find one open ${name} job near you and write down what it asks for. ${jobCenter} if you want help applying.`;
   else text = `Ask whether federal job training money (called WIOA) could pay the ${usd(best.plan.cost)} for ${name} training, and which programs near you qualify. ${jobCenter}.`;
-  const why = best.r.gap ? `Of these three, it needs the least extra money: ${usd(best.r.gap)}.` : 'Of these three, it looks easiest on your savings.';
+  const why = best.w.noRush ? 'Your savings give you time, so use it to compare programs.'
+    : best.w.startBy ? `Of these three, it gives you the most time: ${planFor(best.c).trainMonths ? 'start' : 'apply'} by month ${best.w.startBy}.`
+    : best.w.payCovers ? `Of these three, it comes closest to working. You would still need ${usd(best.w.bestGap)} more.`
+    : 'None of these would cover your bills at starting pay, so ask about higher-paying options too.';
   return `<h2>One thing to do this week</h2><p>${text}</p><p>${why}</p>`;
 }
 
@@ -155,16 +177,18 @@ function render() {
   $('layoffOut').textContent = person.layoffMonth === 0 ? 'already laid off' : `month ${person.layoffMonth}`;
   const open = new Set([...document.querySelectorAll('.career details[open]')].map(d => d.closest('.career').dataset.code + d.dataset.d));
   const focus = document.activeElement?.id;
-  const cards = rank().map(x => card(x, person, open));
+  // Same three best matches, with the ones that have a workable start date first.
+  const cards = rank().map(x => card(x, person, open)).sort((a, b) => !!b.w.startBy - !!a.w.startBy);
   $('cards').innerHTML = cards.map(x => x.html).join('') || '<p>No careers are left with those choices. Untick something under "What would you rather avoid?"</p>';
   for (const x of cards) wireChart(document.querySelector(`[data-chart="${x.c.code}"]`), x.r);
   if (focus && !$('form').contains(document.activeElement)) $(focus)?.focus();
-  const lasting = cards.filter(x => !x.r.runOut).length;
-  const helped = cards.filter(x => x.now.gap < x.later.gap).length;
-  $('summary').textContent = !cards.length ? '' :
-    `Your savings would last through ${lasting || 'none'} of these ${cards.length}.` +
-    (person.layoffMonth && helped ? ` Starting before the layoff shrinks the money you'd need for ${helped === cards.length ? 'all of them' : `${helped} of them`}.` : '') +
-    (person.layoffMonth && start === 'now' ? ' This assumes you can train around your work hours.' : '');
+  const dated = cards.filter(x => x.w.startBy && !x.w.noRush).sort((a, b) => a.w.startBy - b.w.startBy);
+  const stuck = cards.filter(x => !x.w.startBy).length;
+  $('summary').textContent = !cards.length ? '' : [
+    dated.length ? `Your first deadline is month ${dated[0].w.startBy}, for ${PLANS[dated[0].c.code].name}.` : '',
+    stuck ? `${stuck === cards.length ? 'None' : stuck} of these ${cards.length} ${stuck === cards.length ? 'work' : stuck === 1 ? "doesn't work" : "don't work"} with these numbers, whatever month you start.` : '',
+    person.layoffMonth ? 'Training before a layoff assumes you can fit it around work.' : '',
+  ].filter(Boolean).join(' ');
   $('week').innerHTML = weekStep(cards); $('week').hidden = !cards.length;
 }
 

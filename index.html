@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Can I Afford to Switch?</title>
-<meta name="description" content="Plan for an AI layoff while you still have a paycheck. See which careers fit your skills and the month your savings would run out.">
+<meta name="description" content="Plan for an AI layoff while you still have a paycheck. See which careers fit your skills and the last month you could start training before your savings won't cover it.">
 <meta name="theme-color" content="#00573C">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
@@ -16,7 +16,7 @@
 <header>
   <div class="sign hero">
     <h1>Can I afford to switch?</h1>
-    <p>Plan for a layoff while you still have a paycheck. For customer service reps who want to know where they could go next, and whether their savings would last the trip.</p>
+    <p>If AI took your job, would you have time to train for a new one? Find the last month you could start before your savings won't cover it. Made for customer service reps.</p>
   </div>
 </header>
 
@@ -72,7 +72,8 @@
     <div class="results-head">
       <h2>Three places you could go</h2>
       <div class="switcher" role="group" aria-label="When training starts">
-        <button type="button" data-start="now" aria-pressed="true">Train while still employed</button>
+        <button type="button" data-start="now" aria-pressed="true">Start now</button>
+        <button type="button" data-start="last" aria-pressed="false">Start at the deadline</button>
         <button type="button" data-start="later" aria-pressed="false">Wait for the layoff</button>
       </div>
     </div>
@@ -91,6 +92,7 @@
         <li><strong>Skills and tasks:</strong> O*NET 31.0 Database, U.S. Department of Labor, Employment and Training Administration, used under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. We changed and combined some of it.</li>
         <li><strong>AI exposure:</strong> ratings published with "<a href="https://arxiv.org/abs/2303.10130" target="_blank" rel="noopener">GPTs are GPTs</a>" (Eloundou and others, 2023). They rate tasks AI could speed up. They do not predict layoffs.</li>
         <li><strong>Training time, training cost and job search time:</strong> our starting guesses. Replace them with a real program's numbers under each career.</li>
+        <li><strong>Start deadline:</strong> we test every start month for the next two years and keep the last one where savings stay at zero or above until the first new paycheck. It leaves no cushion, so treat it as the latest date and aim earlier.</li>
         <li><strong>Taxes:</strong> 2026 federal tax for a single filer with no dependents, plus Social Security and Medicare. State tax is the percentage you enter.</li>
         <li><strong>Skill overlap:</strong> how much of a career's important general skills your job already uses. It leaves out job knowledge, such as medical terms, so 100% does not mean you are ready on day one. If you describe yourself, half the score comes from how closely your words match that career's official tasks.</li>
       </ul>

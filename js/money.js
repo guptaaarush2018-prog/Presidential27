@@ -60,3 +60,26 @@ export function simulate(p, c, startDelay = 0, horizon = 36) {
     monthlyAfter: newPay + p.otherIncome - p.bills,
   };
 }
+
+export const LATEST_START = 24; // we look up to two years ahead
+
+// Finds every start month that keeps savings at zero or above until the first new paycheck.
+// startBy is the last one. Months count from 1, so a delay of 0 means "start in month 1".
+// Starting too early can also fail, when savings cannot cover the course fee yet. startFrom is the first that works.
+export function startWindow(p, c) {
+  const tries = [];
+  for (let d = 0; d <= LATEST_START; d++) {
+    const r = simulate(p, c, d, d + c.trainMonths + c.searchMonths + 1);
+    tries.push({ d, gap: r.gap, safe: r.runOut === null });
+  }
+  const payCovers = takeHomeMonthly(c.startPay, p.stateRate) + p.otherIncome >= p.bills;
+  const safe = payCovers ? tries.filter(t => t.safe) : [];
+  const best = tries.reduce((a, b) => (b.gap < a.gap ? b : a));
+  return {
+    payCovers,
+    startBy: safe.length ? safe.at(-1).d + 1 : null,
+    startFrom: safe.length ? safe[0].d + 1 : null,
+    noRush: safe.length > 0 && safe.at(-1).d === LATEST_START,
+    bestStart: best.d + 1, bestGap: best.gap,
+  };
+}

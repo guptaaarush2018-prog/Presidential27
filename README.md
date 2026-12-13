@@ -1,6 +1,6 @@
 # Can I Afford to Switch?
 
-A free website that helps customer service reps plan for an AI layoff while they still have a paycheck. It suggests three careers that use skills they already have, then shows **the month their savings would run out** on the way to each one.
+A free website that helps customer service reps plan for an AI layoff while they still have a paycheck. It suggests three careers that use skills they already have, then gives each one a deadline: **the last month they could start training before their savings won't cover it.**
 
 Built for the 2026-27 Presidential SI Challenge, Trailblazer track.
 
@@ -8,8 +8,8 @@ Built for the 2026-27 Presidential SI Challenge, Trailblazer track.
 
 1. The user enters pay, savings, bills and state, and picks a month the layoff might happen.
 2. It ranks 11 careers by shared skills. An AI model can also match the user's own words to each career's official tasks.
-3. It walks through 36 months for the top three and shows when the money runs out and how much more is needed.
-4. It compares training now with waiting for the layoff.
+3. For the top three, it tests every start month over two years and finds the last one that works. If none works, it shows how much more money is needed.
+4. It charts savings for starting now, starting at the deadline, or waiting for the layoff.
 5. It gives one thing to do this week.
 
 ## What AI does, and does not do
@@ -38,7 +38,7 @@ Settings > Pages > Deploy from a branch > `main` and `/ (root)` > Save. There is
 
 | Check | Result |
 |---|---|
-| Money math, compared with hand calculations | 8 of 8 tests pass |
+| Money math tests, including hand calculations and 1,000 random plans | 13 of 13 pass |
 | AI picks the intended career first | 19 of 22 descriptions |
 | AI has the intended career in its top three | 22 of 22 descriptions |
 
@@ -53,10 +53,23 @@ The 22 descriptions were written with the tool, not collected from real users, s
 | AI exposure of tasks | [GPTs are GPTs](https://github.com/openai/GPTs-are-GPTs), Eloundou and others, 2023, MIT License |
 | Typeface | Overpass, SIL Open Font License |
 
+## Similar tools
+
+Checked December 13, 2026, from public pages only. We have not yet tested logged-in features.
+
+| Tool | What its page describes |
+|---|---|
+| [CareerPhases](https://www.careerphases.com/career-transition) | Savings runway, automation risk, skill overlap and target jobs |
+| [Deepcomps](https://deepcomps.com/calculator/career-change-cost-calculator/) | Career change cost and break-even months, with BLS wages |
+| [Career Janus](https://careerjanus.com/) | AI risk score, three new roles, 12-week roadmap |
+
+We did not see a start deadline for each career on these pages. **To do:** run the same sample worker through each tool and save screenshots.
+
 ## Known limits
 
 - **Training time, training cost and job search time are our guesses.** Each needs a real source before the project is submitted. Users can replace them.
 - The 2026 federal tax figures in `js/money.js` need checking against the IRS.
+- The deadline leaves no cushion and is only as good as the numbers entered.
 - Taxes assume a single filer with no dependents. State tax is a rough percentage.
 - Starting pay is the state's 25th percentile wage. Some beginners earn less.
 - AI exposure ratings are from 2023. They describe tasks, not layoffs.
