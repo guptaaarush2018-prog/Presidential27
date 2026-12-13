@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can I Afford to Switch?</title>
+<meta name="description" content="Plan for an AI layoff while you still have a paycheck. See which careers fit your skills and the month your savings would run out.">
+<meta name="theme-color" content="#00573C">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#results">Skip to results</a>
+<header>
+  <div class="sign hero">
+    <h1>Can I afford to switch?</h1>
+    <p>Plan for a layoff while you still have a paycheck. For customer service reps who want to know where they could go next, and whether their savings would last the trip.</p>
+  </div>
+</header>
+
+<main>
+  <form id="form" autocomplete="off" novalidate>
+    <p class="sample" id="sample">These are sample numbers. Change them to yours and the results update.</p>
+
+    <fieldset>
+      <legend>Your money</legend>
+      <label for="state">Where you live</label>
+      <select id="state"></select>
+      <label for="currentPay">Pay before taxes, per year</label>
+      <div class="money"><input id="currentPay" type="number" inputmode="numeric" min="0" max="500000" step="500" value="40000"></div>
+      <label for="savings">Savings you could use</label>
+      <div class="money"><input id="savings" type="number" inputmode="numeric" min="0" step="100" value="6000"></div>
+      <label for="bills">Bills and spending, per month</label>
+      <div class="money"><input id="bills" type="number" inputmode="numeric" min="0" step="50" value="2500"></div>
+      <label for="otherIncome">Other household income, per month after tax</label>
+      <div class="money"><input id="otherIncome" type="number" inputmode="numeric" min="0" step="50" value="0"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>If the layoff came</legend>
+      <label for="layoffMonth">Last month with your current pay: <output id="layoffOut" for="layoffMonth"></output></label>
+      <input id="layoffMonth" type="range" min="0" max="18" value="6">
+      <p class="hint">Nobody can know this. Try a few.</p>
+      <label for="benefit">Unemployment benefits, per month</label>
+      <div class="money"><input id="benefit" type="number" inputmode="numeric" min="0" step="50" value="1200"></div>
+      <label for="benefitMonths">Months of benefits</label>
+      <input id="benefitMonths" type="number" inputmode="numeric" min="0" max="12" value="4">
+      <p class="hint">Amounts and rules differ by state, including whether you can train while collecting. <a href="https://www.careeronestop.org/WorkerReEmployment/UnemploymentBenefits/unemployment-benefits.aspx" target="_blank" rel="noopener">Find your state's rules</a>.</p>
+      <label for="healthCost">Extra health insurance cost while out of work, per month</label>
+      <div class="money"><input id="healthCost" type="number" inputmode="numeric" min="0" step="25" value="150"></div>
+      <label for="stateRate">State and local income tax, percent of pay</label>
+      <input id="stateRate" type="number" inputmode="decimal" min="0" max="15" step="0.5" value="0">
+      <p class="hint" id="taxHint"></p>
+    </fieldset>
+
+    <fieldset>
+      <legend>You</legend>
+      <p class="group" id="strongLabel">What are you especially good at?</p>
+      <div class="ticks" id="strengths" role="group" aria-labelledby="strongLabel"></div>
+      <p class="group" id="avoidLabel">What would you rather avoid?</p>
+      <div class="ticks" id="avoid" role="group" aria-labelledby="avoidLabel"></div>
+      <label for="about">In your own words, what do you do well or enjoy, at work or at home?</label>
+      <textarea id="about" rows="4" maxlength="600" placeholder="I fix my family's computers and I stay calm with upset callers."></textarea>
+      <button type="button" id="matchBtn">Match my words to careers</button>
+      <p class="hint" id="matchStatus" role="status">An AI model reads this inside your browser. Your words are not sent anywhere. The first match downloads the model, about 25 MB.</p>
+    </fieldset>
+  </form>
+
+  <section id="results" aria-label="Results">
+    <div class="results-head">
+      <h2>Three places you could go</h2>
+      <div class="switcher" role="group" aria-label="When training starts">
+        <button type="button" data-start="now" aria-pressed="true">Train while still employed</button>
+        <button type="button" data-start="later" aria-pressed="false">Wait for the layoff</button>
+      </div>
+    </div>
+    <p id="summary" class="summary" aria-live="polite"></p>
+    <div id="cards"></div>
+    <section class="week" id="week" aria-label="This week"></section>
+    <section class="tasks">
+      <h2>What AI can already speed up in your job</h2>
+      <p id="taskIntro"></p>
+      <div id="taskList"></div>
+    </section>
+    <section class="method">
+      <h2>Where these numbers come from</h2>
+      <ul>
+        <li><strong>Pay:</strong> U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics, May 2025. Starting pay is the 25th percentile in your state, meaning three quarters of workers there earn more. Apprentice electricians start at 75% of that, which is our estimate.</li>
+        <li><strong>Skills and tasks:</strong> O*NET 31.0 Database, U.S. Department of Labor, Employment and Training Administration, used under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. We changed and combined some of it.</li>
+        <li><strong>AI exposure:</strong> ratings published with "<a href="https://arxiv.org/abs/2303.10130" target="_blank" rel="noopener">GPTs are GPTs</a>" (Eloundou and others, 2023). They rate tasks AI could speed up. They do not predict layoffs.</li>
+        <li><strong>Training time, training cost and job search time:</strong> our starting guesses. Replace them with a real program's numbers under each career.</li>
+        <li><strong>Taxes:</strong> 2026 federal tax for a single filer with no dependents, plus Social Security and Medicare. State tax is the percentage you enter.</li>
+        <li><strong>Skill overlap:</strong> how much of a career's important general skills your job already uses. It leaves out job knowledge, such as medical terms, so 100% does not mean you are ready on day one. If you describe yourself, half the score comes from how closely your words match that career's official tasks.</li>
+      </ul>
+      <p>This is a planning tool made by students. It is not financial or legal advice, and it cannot promise a job. Nothing you type is saved.</p>
+    </section>
+  </section>
+</main>
+<noscript><p style="padding:1rem">This planner needs JavaScript to run its calculations.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

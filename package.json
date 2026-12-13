@@ -1,0 +1,12 @@
+{
+  "name": "can-i-afford-to-switch",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node --test tests/money.test.mjs",
+    "eval": "node tests/match_eval.mjs",
+    "vectors": "node tools/build_vectors.mjs"
+  },
+  "devDependencies": { "@huggingface/transformers": "4.3.2" }
+}
