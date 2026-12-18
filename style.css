@@ -22,6 +22,8 @@ input[type=number],select,textarea{width:100%;font:inherit;color:inherit;backgro
 input[aria-invalid=true]{border-color:var(--red)}
 .money{position:relative}.money::before{content:"$";position:absolute;left:.7rem;top:.55rem;color:var(--soft)}.money input{padding-left:1.6rem}
 input[type=range]{width:100%;accent-color:var(--green);height:2rem;margin:0}
+.warning{color:var(--red);font-weight:600;margin-top:.8rem;max-width:44rem}.warning:empty{display:none}
+noscript p{padding:1rem}
 .hint{font-size:.92rem;color:var(--soft);line-height:1.4;margin-top:.35rem}
 .sample{background:var(--yellow);border-radius:8px;padding:.65rem .85rem;margin-bottom:1.5rem;font-weight:600;line-height:1.35}
 .ticks label{display:flex;gap:.6rem;align-items:center;font-weight:400;margin:0;padding:.3rem 0}
@@ -51,6 +53,7 @@ button:disabled{opacity:.6;cursor:wait}
 .chart text{font-size:13px;fill:var(--soft)}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;border-radius:6px;padding:.4rem .65rem;font-size:.9rem;line-height:1.35;white-space:nowrap;top:0}
 .key{display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;font-size:.95rem;margin:.4rem 0 .9rem;padding:0;list-style:none}
+.key .wait{background:#93A4AC}.key .train{background:var(--train)}.key .search{background:var(--search)}.key .job{background:var(--job)}
 .key i{display:inline-block;width:.85rem;height:.85rem;border-radius:3px;margin-right:.4rem;vertical-align:-.08em}
 .note{margin-top:.5rem;max-width:44rem}
 details{margin-top:.8rem}summary{cursor:pointer;font-weight:700;color:var(--green)}

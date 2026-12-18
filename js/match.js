@@ -1,5 +1,7 @@
 // Matching. skillFit is plain arithmetic on O*NET ratings. textFit uses an AI language model.
 export const MODEL = 'Xenova/all-MiniLM-L6-v2';
+// Fixed version of the model. data/vectors.json was built with it, so rebuild that file if this changes.
+export const MODEL_OPTIONS = { dtype: 'q8', revision: '751bff37182d3f1213fa05d7196b954e230abad9' };
 
 // Share of a career's important skills a customer service rep already has, weighted by importance.
 // A ticked strength counts as one level higher on O*NET's 0 to 7 scale.

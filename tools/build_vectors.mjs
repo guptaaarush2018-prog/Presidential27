@@ -1,9 +1,9 @@
 // Turns each career's O*NET tasks into vectors once, so the browser only has to process the user's own words.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pipeline } from '@huggingface/transformers';
-import { MODEL } from '../js/match.js';
+import { MODEL, MODEL_OPTIONS } from '../js/match.js';
 const data = JSON.parse(readFileSync('data/data.json'));
-const embed = await pipeline('feature-extraction', MODEL, { dtype: 'q8' });
+const embed = await pipeline('feature-extraction', MODEL, MODEL_OPTIONS);
 const out = {}, scale = 250;
 for (const c of data.careers) {
   const t = await embed(c.tasks, { pooling: 'mean', normalize: true });

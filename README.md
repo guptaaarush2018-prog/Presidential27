@@ -19,7 +19,7 @@ Built for the 2026-27 Presidential SI Challenge, Trailblazer track.
 | Compares the user's description with official job tasks | All pay, tax and savings math |
 | Runs inside the browser, so the description is never sent anywhere | Skill overlap, ranking and all text on the page |
 
-The model is [all-MiniLM-L6-v2](https://huggingface.co/Xenova/all-MiniLM-L6-v2), run with Transformers.js. It downloads (about 25 MB) the first time someone uses it. The rest of the site works without it.
+The model is [all-MiniLM-L6-v2](https://huggingface.co/Xenova/all-MiniLM-L6-v2), run with Transformers.js. The model and its runtime download (up to 40 MB) the first time someone uses it. The rest of the site works without it.
 
 ## Run it
 
@@ -28,7 +28,17 @@ npm start        # then open http://localhost:8000
 npm install      # only needed for the two commands below
 npm test         # money math tests
 npm run eval     # AI matching check
+npm run vendor   # recopy the AI runtime into vendor/ after changing its version
 ```
+
+GitHub runs `npm test` on every push and checks that `vendor/` matches the published packages.
+
+## Security and privacy
+
+- There are no accounts, cookies or server. Nothing typed into the page is saved or sent.
+- A Content Security Policy in `index.html` lets the page run only code from this site. It can contact only this site and Hugging Face, which hosts the AI model. Hugging Face can see a visitor's IP address during that download, but not what they typed.
+- The AI runtime is stored in `vendor/`, and the model is fixed to one version, so a change on another server cannot change this site.
+- `npm start` is reachable only from your own computer.
 
 ## Put it online with GitHub Pages
 
@@ -38,7 +48,7 @@ Settings > Pages > Deploy from a branch > `main` and `/ (root)` > Save. There is
 
 | Check | Result |
 |---|---|
-| Money math tests, including hand calculations and 1,000 random plans | 13 of 13 pass |
+| Tests of money math, matching, data files and security rules (December 18) | 28 of 28 pass |
 | AI picks the intended career first | 19 of 22 descriptions |
 | AI has the intended career in its top three | 22 of 22 descriptions |
 
@@ -51,6 +61,7 @@ The 22 descriptions were written with the tool, not collected from real users, s
 | Wages by state, May 2025 | [BLS Occupational Employment and Wage Statistics](https://www.bls.gov/oes/) |
 | Skills and tasks | [O*NET 31.0 Database](https://www.onetcenter.org/database.html), U.S. Department of Labor, Employment and Training Administration, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Modified. |
 | AI exposure of tasks | [GPTs are GPTs](https://github.com/openai/GPTs-are-GPTs), Eloundou and others, 2023, MIT License |
+| AI runtime in `vendor/` | [Transformers.js](https://github.com/huggingface/transformers.js), Apache 2.0, and [ONNX Runtime](https://github.com/microsoft/onnxruntime), MIT |
 | Typeface | Overpass, SIL Open Font License |
 
 ## Similar tools
@@ -68,7 +79,8 @@ We did not see a start deadline for each career on these pages. **To do:** run t
 ## Known limits
 
 - **Training time, training cost and job search time are our guesses.** Each needs a real source before the project is submitted. Users can replace them.
-- The 2026 federal tax figures in `js/money.js` need checking against the IRS.
+- The federal tax figures in `js/money.js` are for 2026, checked December 18, 2026 against [IRS Rev. Proc. 2025-32](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf) and the [Social Security wage base notice](https://www.federalregister.gov/documents/full_text/text/2025/11/03/2025-19763.txt). They need updating for 2027.
+- Unemployment benefits are treated as tax-free, but federal tax applies to them.
 - The deadline leaves no cushion and is only as good as the numbers entered.
 - Taxes assume a single filer with no dependents. State tax is a rough percentage.
 - Starting pay is the state's 25th percentile wage. Some beginners earn less.
@@ -81,4 +93,4 @@ Claude Code wrote the first version of the website, tests and this README from t
 
 ## Files
 
-`js/money.js` money math, `js/match.js` matching, `js/careers.js` training guesses, `js/app.js` page, `data/` built data, `tools/` scripts that built the data, `tests/` checks.
+`js/money.js` money math, `js/match.js` matching, `js/careers.js` training guesses, `js/app.js` page, `data/` built data, `vendor/` copied AI runtime, `tools/` scripts that built the data, `tests/` checks.

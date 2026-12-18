@@ -63,9 +63,14 @@ export function simulate(p, c, startDelay = 0, horizon = 36) {
 
 export const LATEST_START = 24; // we look up to two years ahead
 
+// Months to show for a plan: at least three years, and always past the first new paycheck, in whole years.
+export const horizonFor = (c, startDelay = 0) =>
+  Math.max(36, Math.ceil((startDelay + c.trainMonths + c.searchMonths + 1) / 12) * 12);
+
 // Finds every start month that keeps savings at zero or above until the first new paycheck.
 // startBy is the last one. Months count from 1, so a delay of 0 means "start in month 1".
-// Starting too early can also fail, when savings cannot cover the course fee yet. startFrom is the first that works.
+// Starting too early can also fail, when savings cannot cover the course fee yet. startFrom is the
+// first month of the unbroken run of safe months that ends at startBy.
 export function startWindow(p, c) {
   const tries = [];
   for (let d = 0; d <= LATEST_START; d++) {
@@ -74,11 +79,13 @@ export function startWindow(p, c) {
   }
   const payCovers = takeHomeMonthly(c.startPay, p.stateRate) + p.otherIncome >= p.bills;
   const safe = payCovers ? tries.filter(t => t.safe) : [];
+  let from = safe.at(-1)?.d;
+  while (from > 0 && tries[from - 1].safe) from--;
   const best = tries.reduce((a, b) => (b.gap < a.gap ? b : a));
   return {
     payCovers,
     startBy: safe.length ? safe.at(-1).d + 1 : null,
-    startFrom: safe.length ? safe[0].d + 1 : null,
+    startFrom: safe.length ? from + 1 : null,
     noRush: safe.length > 0 && safe.at(-1).d === LATEST_START,
     bestStart: best.d + 1, bestGap: best.gap,
   };

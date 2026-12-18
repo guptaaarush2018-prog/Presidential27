@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { federalTax, takeHomeMonthly, simulate, startWindow } from '../js/money.js';
+import { federalTax, takeHomeMonthly, simulate, startWindow, horizonFor } from '../js/money.js';
 const near = (a, b) => assert.ok(Math.abs(a - b) < .01, `${a} vs ${b}`);
 const person = { savings: 5000, bills: 2000, otherIncome: 0, layoffMonth: 0, currentPay: 40000, stateRate: 0, benefit: 0, benefitMonths: 0, healthCost: 0 };
 
@@ -69,4 +69,21 @@ test('1,000 random plans: the deadline is safe, the next month is not, and no mo
     if (!w.noRush) assert.ok(!ok(w.startBy + 1));
   }
   assert.ok(checked > 200);
+});
+test('the months shown always reach the first new paycheck', () => {
+  assert.equal(horizonFor({ trainMonths: 4, searchMonths: 3 }, 0), 36);
+  assert.equal(horizonFor({ trainMonths: 12, searchMonths: 3 }, 24), 48); // first new paycheck is month 40
+  assert.equal(horizonFor({ trainMonths: 33, searchMonths: 3 }, 0), 48);  // first new paycheck is month 37
+});
+test('long plans: the chart and the deadline agree on how much is missing', () => {
+  const c = { trainMonths: 40, cost: 0, searchMonths: 2, startPay: 40000 }, w = startWindow(employed, c);
+  const d = w.bestStart - 1, r = simulate(employed, c, d, horizonFor(c, d));
+  assert.equal(w.startBy, null); near(r.gap, w.bestGap);
+});
+test('every month from startFrom to startBy is safe, even when an earlier month is too', () => {
+  // Found by random testing: month 1 works, month 2 does not, and later months work again.
+  const p = { savings: 10625, bills: 3336, otherIncome: 2185, layoffMonth: 10, currentPay: 5001, stateRate: .07, benefit: 2920, benefitMonths: 11, healthCost: 43 };
+  const c = { trainMonths: 5, cost: 4142, searchMonths: 3, startPay: 81448 }, w = startWindow(p, c);
+  assert.ok(w.startFrom > 2);
+  for (let m = w.startFrom; m <= w.startBy; m++) assert.equal(simulate(p, c, m - 1, 90).runOut, null);
 });

@@ -1,7 +1,7 @@
 // Small check of the AI matcher. We wrote these descriptions ourselves, so this is a sanity check, not proof.
 import { readFileSync } from 'node:fs';
 import { pipeline } from '@huggingface/transformers';
-import { MODEL, textFit, decodeVectors } from '../js/match.js';
+import { MODEL, MODEL_OPTIONS, textFit, decodeVectors } from '../js/match.js';
 import { PLANS } from '../js/careers.js';
 const vectors = Object.fromEntries(Object.entries(JSON.parse(readFileSync('data/vectors.json'))).map(([k, v]) => [k, decodeVectors(v)]));
 const cases = [
@@ -28,7 +28,7 @@ const cases = [
   ['I help families apply for food stamps and find housing', '21-1093.00'],
   ['I volunteer at a shelter and connect people with services', '21-1093.00'],
 ];
-const embed = await pipeline('feature-extraction', MODEL, { dtype: 'q8' });
+const embed = await pipeline('feature-extraction', MODEL, MODEL_OPTIONS);
 let top1 = 0, top3 = 0;
 for (const [text, want] of cases) {
   const v = (await embed(text, { pooling: 'mean', normalize: true })).data;
