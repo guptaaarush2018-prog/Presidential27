@@ -1,5 +1,7 @@
 import { $, getJson, start } from '../page.js';
-import { save, clear, DEFAULTS, LIMITS } from '../store.js';
+import { simulate } from '../money.js';
+import { personOf, monthDate } from '../model.js';
+import { save, clear, clean, LIMITS } from '../store.js';
 import { NO_WAGE_TAX } from '../money.js';
 import { AVOID, STRENGTHS } from '../careers.js';
 import { textFit, decodeVectors, MODEL, MODEL_OPTIONS } from '../match.js';
@@ -11,7 +13,15 @@ start((data, s) => {
   const keep = () => {
     if (!save(s)) $('error').textContent = 'Your browser is blocking storage, so the other pages will show sample numbers. Allow site data and reload.';
   };
-  const layoffText = () => { $('layoffOut').textContent = s.layoffMonth ? `month ${s.layoffMonth}` : 'already laid off'; };
+  const layoffText = () => { $('layoffOut').textContent = s.layoffMonth ? monthDate(s.layoffMonth) : 'already laid off'; };
+  // How long savings last with no new job: the same math, with a job search that never ends.
+  const answer = () => {
+    const person = personOf(s), out = simulate(person, { trainMonths: 0, cost: 0, searchMonths: 600, startPay: 0 }, 0, 60).runOut;
+    const when = person.layoffMonth ? `If your pay stopped after ${monthDate(person.layoffMonth)}` : 'With no paycheck now';
+    $('answer').textContent = !out ? `${when}, your savings would last five years or more.`
+      : out <= person.layoffMonth ? `Your bills are higher than your income now, so your savings would last only until ${monthDate(out)}.`
+      : `${when}, your savings would last until ${monthDate(out)}.`;
+  };
   const taxHint = () => {
     $('taxHint').textContent = s.state === 'United States' ? 'Pick your state for a closer estimate.'
       : NO_WAGE_TAX.includes(s.state) ? `${s.state} does not tax wages.` : '4% is a rough guess. Your pay stub shows the real amount.';
@@ -26,7 +36,7 @@ start((data, s) => {
   const ticks = (id, list, chosen) => { $(id).innerHTML = list.map(([v, l]) => `<label><input type="checkbox" value="${v}"${chosen.includes(v) ? ' checked' : ''}>${l}</label>`).join(''); };
   ticks('strengths', STRENGTHS.map(v => [v, v[0] + v.slice(1).toLowerCase()]), s.strengths);
   ticks('avoid', Object.entries(AVOID), s.avoid);
-  const fill = () => { for (const id of [...numbers, 'state', 'about']) $(id).value = s[id]; layoffText(); taxHint(); };
+  const fill = () => { for (const id of [...numbers, 'state', 'about']) $(id).value = s[id]; $('remember').checked = s.remember; layoffText(); taxHint(); answer(); };
   fill();
   if (s.ai) $('matchStatus').textContent = 'Your words are counted in your matches.';
 
@@ -47,20 +57,24 @@ start((data, s) => {
       el.setAttribute('aria-invalid', !(v >= 0 && v <= +el.max));
       s[el.id] = Number.isFinite(v) ? Math.min(Math.max(0, v), +el.max) : 0;
       layoffText(); warn();
+      if (el.id === 'savings') { s.stale = false; document.getElementById('movedNote')?.remove(); }
     }
     // Ticking a skill or an avoid box does not replace the sample money figures.
     if (el.type !== 'checkbox') s.sample = false;
     $('sampleNote').hidden = !s.sample;
-    keep();
+    answer(); keep();
   });
 
   $('reset').addEventListener('click', () => {
-    clear(); Object.assign(s, structuredClone(DEFAULTS)); fill(); warn();
+    clear(); Object.assign(s, clean(null)); fill(); warn();
+    document.getElementById('movedNote')?.remove();
     document.querySelectorAll('.ticks input').forEach(x => { x.checked = false; });
     document.querySelectorAll('[aria-invalid]').forEach(x => x.removeAttribute('aria-invalid'));
     $('inputWarning').textContent = ''; $('sampleNote').hidden = false;
     $('matchStatus').textContent = 'Your answers were cleared.';
   });
+
+  $('remember').addEventListener('change', e => { s.remember = e.target.checked; keep(); });
 
   $('matchBtn').addEventListener('click', async () => {
     const text = $('about').value.trim(), status = $('matchStatus'), btn = $('matchBtn');

@@ -17,23 +17,31 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><img src="icon.svg" alt="" width="32" height="32">Can I afford to switch?</a>
-<nav aria-label="Planner"><a href="index.html">My situation</a><a href="exposure.html">AI exposure</a><a href="careers.html">Careers</a><a href="compare.html">Compare</a><a href="plan.html" aria-current="page">My plan</a><a href="sources.html">Sources</a></nav>
+<nav aria-label="Planner"><a href="index.html">My situation</a><a href="exposure.html">AI exposure</a><a href="careers.html">Careers</a><a href="compare.html">Compare</a><a href="whatif.html">What if</a><a href="plan.html" aria-current="page">My plan</a><a href="sources.html">Sources</a></nav>
 </div></header>
 <main id="main" class="wrap">
 <p id="sampleNote" class="notice" hidden>Showing sample numbers. <a href="index.html">Enter yours</a>.</p>
 <p id="error" class="warning" role="alert"></p>
 <h1>My plan</h1>
+<p id="printCareer" class="printOnly"></p>
 <p id="empty" class="panel" hidden>Every career is ruled out by what you chose to avoid. <a href="index.html">Change your choices</a>.</p>
 <div id="plan">
 <div class="toolbar"><label for="career">Career</label><select id="career"></select><button type="button" id="print" class="plain">Print this plan</button></div>
 <section class="panel deadline" aria-label="Start deadline"><p id="sign" class="sign big"></p><p id="note"></p></section>
 <section class="week" aria-labelledby="h-week"><h2 id="h-week">Do this week</h2><p id="step"></p><p id="stepLink"></p></section>
 <section class="panel" aria-labelledby="stripTitle"><h2 id="stripTitle">Which months can you start?</h2>
+<p class="hint">Pick the month you plan to start. The chart and the What if page use it.</p>
 <ol id="strip" class="strip"></ol>
-<ul class="legend"><li><i class="key yes"></i>Savings last</li><li><i class="key no"></i>You run short</li></ul>
+<ul class="legend"><li><i class="key yes"></i>Savings last</li><li><i class="key no"></i>You run short</li><li><i class="key mine"></i>Your start month</li></ul>
 <p class="hint">The deadline leaves no cushion, so aim earlier. Starting before a layoff assumes you can train around work.</p></section>
 <section class="panel" aria-labelledby="chartTitle"><h2 id="chartTitle">Savings left</h2><ul id="legend" class="legend"></ul><div id="chart" class="chart"></div>
 <details><summary>See every month</summary><div id="months" class="scroll tall" tabindex="0" role="region" aria-label="Month by month"></div></details></section>
+<section class="panel" aria-labelledby="h-if"><h2 id="h-if">If this happens, do this</h2>
+<p id="ifIntro"></p><ul id="ifList" class="rows"></ul>
+<p class="hint"><a href="whatif.html">Test more worries</a></p></section>
+<section class="panel" aria-labelledby="h-own"><h2 id="h-own">My own what ifs</h2>
+<ul id="own" class="own"></ul><button type="button" id="addOwn" class="plain">Add another</button></section>
+<section class="panel done" aria-labelledby="h-done"><h2 id="h-done">You're done for now</h2><p id="done"></p></section>
 </div>
 </main>
 <noscript><p class="notice">This planner needs JavaScript.</p></noscript>

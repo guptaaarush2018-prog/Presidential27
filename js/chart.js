@@ -1,5 +1,5 @@
 // Savings over time, drawn at the box's real width so the labels stay readable on a phone.
-import { usd } from './model.js';
+import { usd, monthDate, monthShort } from './model.js';
 
 export const PHASE = { wait: 'Not started', train: 'Training', search: 'Job search', job: 'New job' };
 
@@ -32,11 +32,11 @@ export function drawChart(box, series, savings) {
       from = p.m;
     });
   }
-  for (const m of [0, horizon / 3, horizon * 2 / 3, horizon]) s += `<text x="${x(m)}" y="${H - 6}" text-anchor="${m === horizon ? 'end' : 'middle'}">${m ? 'Month ' + m : 'Today'}</text>`;
+  for (const m of W < 420 ? [0, horizon / 2, horizon] : [0, horizon / 3, horizon * 2 / 3, horizon]) s += `<text x="${x(m)}" y="${H - 6}" text-anchor="${m === horizon ? 'end' : 'middle'}">${m ? monthShort(m) : 'Today'}</text>`;
   s += `<line class="cross" y1="${T}" y2="${B}" visibility="hidden"/>`;
   const label = series.map(l => {
     const out = l.months.slice(0, horizon).find(p => p.balance < -0.005);
-    return `${l.name}: ${out ? `savings run out in month ${out.m}` : `savings last ${horizon} months`}`;
+    return `${l.name}: ${out ? `savings run out in ${monthDate(out.m)}` : `savings last ${horizon} months`}`;
   }).join('. ');
   box.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">${s}</svg><div class="tip" hidden></div>`;
 
@@ -45,7 +45,7 @@ export function drawChart(box, series, savings) {
     const vx = e.clientX - svg.getBoundingClientRect().left;
     const m = Math.min(horizon, Math.max(1, Math.round((vx - L) / (W - L - R) * horizon)));
     cross.setAttribute('x1', x(m)); cross.setAttribute('x2', x(m)); cross.setAttribute('visibility', 'visible');
-    tip.innerHTML = `<strong>Month ${m}</strong>` + series.map(l => {
+    tip.innerHTML = `<strong>${monthDate(m)}</strong>` + series.map(l => {
       const p = l.months[m - 1];
       return `<br>${stages ? PHASE[p.phase] : l.name}: ${usd(p.balance)} left`;
     }).join('');
@@ -58,5 +58,5 @@ export function drawChart(box, series, savings) {
 
 export function monthTable(months) {
   return `<table><thead><tr><th>Month</th><th>Stage</th><th>In</th><th>Out</th><th>Left</th></tr></thead><tbody>${
-    months.map(m => `<tr><td>${m.m}</td><td>${PHASE[m.phase]}</td><td>${usd(m.income)}</td><td>${usd(m.spend)}</td><td>${usd(m.balance)}</td></tr>`).join('')}</tbody></table>`;
+    months.map(m => `<tr><td>${monthShort(m.m)}</td><td>${PHASE[m.phase]}</td><td>${usd(m.income)}</td><td>${usd(m.spend)}</td><td>${usd(m.balance)}</td></tr>`).join('')}</tbody></table>`;
 }

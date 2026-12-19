@@ -12,7 +12,8 @@ Built for the 2026-27 Presidential SI Challenge, Trailblazer track.
 | AI exposure | Which customer service tasks AI could speed up, and how 11 other careers compare |
 | Careers | All 11 careers with match, start deadline and program numbers you can replace |
 | Compare | Up to three careers side by side, with a savings chart |
-| My plan | The start deadline, which start months work, and one thing to do this week |
+| What if | Seven worries tested against the plan, how far each can go, what could help, and up to four saved scenarios |
+| My plan | The start deadline, your start month, one thing to do this week, what to do if a worry comes true, and your own if-then plans |
 | Sources | Data, method and limits |
 
 ## What AI does, and does not do
@@ -39,6 +40,7 @@ GitHub runs `npm test` on every push and checks that `vendor/` matches the publi
 ## Security and privacy
 
 - There are no accounts, cookies or server. Nothing typed is sent anywhere. Answers are kept in the browser tab (`sessionStorage`) so the pages can share them, and are deleted when the tab closes.
+- "Remember my answers on this device" is off unless the user turns it on. It keeps a second copy in `localStorage` until they press "Clear my answers" or turn it off. It warns against using it on a shared or work computer. In a later month, saved dates move forward and the site asks for new savings.
 - A Content Security Policy on every page lets it run only code from this site. Only `index.html` can also contact Hugging Face, which hosts the AI model. Hugging Face can see a visitor's IP address during that download, but not what they typed.
 - The AI runtime is stored in `vendor/`, and the model is fixed to one version, so a change on another server cannot change this site.
 - `npm start` is reachable only from your own computer.
@@ -51,7 +53,7 @@ Settings > Pages > Deploy from a branch > `main` and `/ (root)` > Save. There is
 
 | Check | Result |
 |---|---|
-| Tests of money math, matching, data files and security rules (December 18) | 35 of 35 pass |
+| Tests of money math, what-ifs, saved answers, data files and security rules (December 18) | 46 of 46 pass |
 | AI picks the intended career first | 19 of 22 descriptions |
 | AI has the intended career in its top three | 22 of 22 descriptions |
 
@@ -84,6 +86,7 @@ We did not see a start deadline for each career on these pages. **To do:** run t
 - **Training time, training cost and job search time are our guesses.** Each needs a real source before the project is submitted. Users can replace them.
 - The federal tax figures in `js/money.js` are for 2026, checked December 18, 2026 against [IRS Rev. Proc. 2025-32](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf) and the [Social Security wage base notice](https://www.federalregister.gov/documents/full_text/text/2025/11/03/2025-19763.txt). They need updating for 2027.
 - Unemployment benefits are treated as tax-free, but federal tax applies to them.
+- A surprise bill is assumed to arrive right away, the hardest time for it.
 - The deadline leaves no cushion and is only as good as the numbers entered.
 - Taxes assume a single filer with no dependents. State tax is a rough percentage.
 - Starting pay is the state's 25th percentile wage. Some beginners earn less.
@@ -96,4 +99,4 @@ Claude Code wrote the first version of the website, tests and this README from t
 
 ## Files
 
-`*.html` the six pages, `js/pages/` one script per page, `js/model.js` ranking, deadlines and next steps, `js/money.js` money math, `js/match.js` matching, `js/careers.js` training guesses, `js/store.js` saved answers, `js/chart.js` chart, `data/` built data, `vendor/` copied AI runtime, `tools/` scripts that built the data, `tests/` checks.
+`*.html` the seven pages, `js/pages/` one script per page, `js/model.js` ranking, deadlines and next steps, `js/money.js` money math, `js/whatif.js` worries and breaking points, `js/match.js` matching, `js/careers.js` training guesses, `js/store.js` saved answers, `js/chart.js` chart, `data/` built data, `vendor/` copied AI runtime, `tools/` scripts that built the data, `tests/` checks.

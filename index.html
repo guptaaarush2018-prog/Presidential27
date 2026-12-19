@@ -17,13 +17,14 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><img src="icon.svg" alt="" width="32" height="32">Can I afford to switch?</a>
-<nav aria-label="Planner"><a href="index.html" aria-current="page">My situation</a><a href="exposure.html">AI exposure</a><a href="careers.html">Careers</a><a href="compare.html">Compare</a><a href="plan.html">My plan</a><a href="sources.html">Sources</a></nav>
+<nav aria-label="Planner"><a href="index.html" aria-current="page">My situation</a><a href="exposure.html">AI exposure</a><a href="careers.html">Careers</a><a href="compare.html">Compare</a><a href="whatif.html">What if</a><a href="plan.html">My plan</a><a href="sources.html">Sources</a></nav>
 </div></header>
 <main id="main" class="wrap">
 <p id="sampleNote" class="notice" hidden>These are sample numbers. Change them to yours.</p>
 <p id="error" class="warning" role="alert"></p>
 <h1>My situation</h1>
-<p class="intro">For customer service representatives. Your answers stay in this browser tab and are deleted when you close it.</p>
+<p class="intro">For customer service representatives. Start with five answers. You can add detail whenever you like.</p>
+<p id="answer" class="answer" role="status"></p>
 <form id="form" autocomplete="off" novalidate>
 <div class="columns">
 <section class="panel" aria-labelledby="h-money"><h2 id="h-money">Your job and money</h2>
@@ -32,17 +33,20 @@
 <label for="currentPay">Pay before taxes, per year</label><div class="money"><input id="currentPay" type="number" inputmode="decimal" min="0" max="500000" step="500"></div>
 <label for="savings">Savings you could use</label><div class="money"><input id="savings" type="number" inputmode="decimal" min="0" max="10000000" step="100"></div>
 <label for="bills">Bills and spending, per month</label><div class="money"><input id="bills" type="number" inputmode="decimal" min="0" max="100000" step="50"></div>
-<label for="otherIncome">Other household income, per month after tax</label><div class="money"><input id="otherIncome" type="number" inputmode="decimal" min="0" max="100000" step="50"></div>
 </section>
 <section class="panel" aria-labelledby="h-layoff"><h2 id="h-layoff">If a layoff came</h2>
 <label for="layoffMonth">Last month with your current pay: <output id="layoffOut" for="layoffMonth"></output></label>
 <input id="layoffMonth" type="range" min="0" max="18">
+<details><summary>More detail</summary>
+<p class="hint">We use sample values here until you change them.</p>
 <label for="benefit">Unemployment benefits, per month</label><div class="money"><input id="benefit" type="number" inputmode="decimal" min="0" max="100000" step="50"></div>
 <label for="benefitMonths">Months of benefits</label><input id="benefitMonths" type="number" inputmode="decimal" min="0" max="12" step="1">
 <p class="hint">Rules differ by state, including whether you can train while collecting. <a href="https://www.careeronestop.org/WorkerReEmployment/UnemploymentBenefits/unemployment-benefits.aspx" target="_blank" rel="noopener">Check your state</a>.</p>
 <label for="healthCost">Extra health insurance while out of work, per month</label><div class="money"><input id="healthCost" type="number" inputmode="decimal" min="0" max="100000" step="25"></div>
 <label for="stateRate">State and local income tax, percent of pay</label><input id="stateRate" type="number" inputmode="decimal" min="0" max="15" step="0.5">
 <p class="hint" id="taxHint"></p>
+<label for="otherIncome">Other household income, per month after tax</label><div class="money"><input id="otherIncome" type="number" inputmode="decimal" min="0" max="100000" step="50"></div>
+</details>
 </section>
 <section class="panel" aria-labelledby="h-you"><h2 id="h-you">Your skills</h2>
 <p class="group" id="strongLabel">Especially good at</p><div class="ticks" id="strengths" role="group" aria-labelledby="strongLabel"></div>
@@ -57,6 +61,9 @@
 </section>
 <p id="inputWarning" class="warning" role="status"></p>
 </form>
+<section class="panel" aria-label="Saving your answers">
+<label class="pick"><input type="checkbox" id="remember">Remember my answers on this device</label>
+<p class="hint">Off: your answers are deleted when you close this tab. On: they stay until you press "Clear my answers". Do not turn this on if you share this computer or it belongs to your work.</p></section>
 <p class="next"><button type="button" id="reset" class="plain">Clear my answers</button><a class="button" href="exposure.html">Next: AI exposure</a></p>
 </main>
 <noscript><p class="notice">This planner needs JavaScript.</p></noscript>

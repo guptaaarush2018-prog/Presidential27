@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What if | Can I Afford to Switch?</title>
+<meta name="description" content="Test your plan against the things that worry you.">
+<meta name="theme-color" content="#00573C">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><img src="icon.svg" alt="" width="32" height="32">Can I afford to switch?</a>
+<nav aria-label="Planner"><a href="index.html">My situation</a><a href="exposure.html">AI exposure</a><a href="careers.html">Careers</a><a href="compare.html">Compare</a><a href="whatif.html" aria-current="page">What if</a><a href="plan.html">My plan</a><a href="sources.html">Sources</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p id="sampleNote" class="notice" hidden>Showing sample numbers. <a href="index.html">Enter yours</a>.</p>
+<p id="error" class="warning" role="alert"></p>
+<h1>What if</h1>
+<p class="intro">Test the things that worry you against your plan. This shows what your money would do, not what will happen.</p>
+<p id="empty" class="panel" hidden>Every career is ruled out by what you chose to avoid. <a href="index.html">Change your choices</a>.</p>
+<div id="whatif">
+<section class="panel" aria-labelledby="h-plan"><h2 id="h-plan">The plan being tested</h2>
+<div class="fields"><label>Career<select id="career"></select></label><label><span id="startLabel">Start training in</span><select id="startMonth"></select></label></div></section>
+<p id="headline" class="answer" role="status"></p>
+<p class="hint">Each card is tested on its own. Tick cards to combine them below.</p>
+<ul id="cards" class="worries"></ul>
+<section class="panel" aria-labelledby="h-help"><h2 id="h-help">What could help</h2>
+<div class="fields">
+<label>Cut bills, per month ($)<input id="cut" type="number" inputmode="decimal" min="0" max="100000" step="50" placeholder="0"></label>
+<label>Earn extra, per month after tax ($)<input id="extra" type="number" inputmode="decimal" min="0" max="100000" step="50" placeholder="0"></label>
+<label>Aid for training ($)<input id="aid" type="number" inputmode="decimal" min="0" max="200000" step="100" placeholder="0"></label></div>
+<p class="hint">These count in every card and in the result below.</p></section>
+<section class="panel" aria-labelledby="h-result"><h2 id="h-result">This scenario</h2>
+<p id="included"></p>
+<div class="deadline"><p id="result" class="sign big"></p><p id="resultNote" role="status"></p></div>
+<ul class="legend"><li><i class="key s0"></i>Your plan</li><li><i class="key s1"></i>This scenario</li></ul><div id="chart" class="chart"></div></section>
+<section class="panel" aria-labelledby="h-saved"><h2 id="h-saved">Saved scenarios</h2>
+<form id="saveForm" class="saveRow" autocomplete="off"><label for="scenarioName">Name this scenario</label><input id="scenarioName" type="text" maxlength="40" placeholder="Slow job search"><button type="submit" id="saveBtn">Save it</button></form>
+<p id="saveStatus" class="hint" role="status"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Saved scenarios"><table id="saved" class="saved"></table></div></section>
+<section class="panel" aria-labelledby="h-ai"><h2 id="h-ai">What if AI reaches the new job too?</h2>
+<p id="aiNote"></p>
+<p class="hint">These ratings describe tasks. They do not predict layoffs. <a href="exposure.html">Compare all careers</a>.</p></section>
+<p class="next"><a class="button" href="plan.html">Next: my plan</a></p>
+</div>
+</main>
+<noscript><p class="notice">This planner needs JavaScript.</p></noscript>
+<script type="module" src="js/pages/whatif.js"></script>
+</body>
+</html>
