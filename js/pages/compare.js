@@ -9,6 +9,7 @@ start((data, s) => {
     $('empty').hidden = rows.length > 0; $('compare').hidden = !rows.length;
     for (const b of $('when').children) b.setAttribute('aria-pressed', b.dataset.start === s.start);
     if (!rows.length) return;
+    $('help').hidden = !rows.some(({ x, r }) => r.gap || !x.w.payCovers);
     const line = (label, f) => `<tr><th scope="row">${label}</th>${rows.map(r => `<td>${f(r)}</td>`).join('')}</tr>`;
     $('table').innerHTML = `<thead><tr><td></td>${rows.map((r, i) => `<th scope="col"><i class="key s${i}"></i>${r.x.name}</th>`).join('')}</tr></thead><tbody>
       ${line('Start deadline', ({ x }) => { const d = deadline(x); return `<span class="sign ${d.tone}">${d.text}</span>`; })}

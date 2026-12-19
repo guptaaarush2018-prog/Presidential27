@@ -1,2 +1,3 @@
 node_modules/
+tests/blind/descriptions.csv
 .DS_Store

@@ -34,6 +34,8 @@ start((data, s) => {
     const focus = document.activeElement;
     const key = focus?.closest('.career') && { code: focus.closest('.career').dataset.code, sel: focus.id ? `[id="${focus.id}"]` : focus.tagName === 'SUMMARY' ? 'summary' : '[data-pick]' };
     const list = allCareers(data, s), chosen = picks(list, s).map(x => x.code);
+    const usable = list.filter(x => !x.avoided.length);
+    $('help').hidden = !usable.length || usable.some(x => x.w.startBy || x.w.noRush);
     const by = SORTS[$('sort').value];
     const shown = by ? [...list].sort((a, b) => !!a.avoided.length - !!b.avoided.length || by(a, b)) : list;
     $('list').innerHTML = shown.map(x => card(x, chosen, chosen.length >= 3)).join('');

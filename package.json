@@ -6,6 +6,8 @@
     "start": "python3 -m http.server 8000 --bind 127.0.0.1",
     "test": "node --test tests/*.test.mjs",
     "eval": "node tests/match_eval.mjs",
+    "eval:check": "node tests/match_eval.mjs --check",
+    "eval:blind": "node tests/match_eval.mjs --blind",
     "vectors": "node tools/build_vectors.mjs",
     "vendor": "node tools/vendor.mjs"
   },

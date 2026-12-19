@@ -57,6 +57,17 @@ test('every id a page script asks for is on its page', () => {
     for (const [, id] of read(`js/${f}`).matchAll(/\$\('([A-Za-z]+)'\)/g)) assert.ok(html.includes(`id="${id}"`), `${f}: ${id}`);
   }
 });
+test('the help note is the same on all five pages, and only starts hidden where a script shows it', () => {
+  const note = f => read(f).match(/<section id="help"[^]*?<\/section>/)?.[0];
+  const always = note('sources.html');
+  for (const word of ['211', '988', '911']) assert.ok(always.includes(word), word);
+  for (const f of ['careers', 'compare', 'whatif', 'plan']) {
+    assert.equal(note(`${f}.html`).replace(' hidden', ''), always, f);
+    assert.match(note(`${f}.html`), /^<section id="help" class="panel help" hidden/, f);
+    assert.match(read(`js/pages/${f}.js`), /\$\('help'\)\.hidden = /, f);
+  }
+  assert.doesNotMatch(always, / hidden/);
+});
 test('every number box has a limit', () => {
   for (const f of pages) for (const [tag] of read(f).matchAll(/<input[^>]+type="number"[^>]*>/g)) assert.match(tag, /max="\d+"/, tag);
 });

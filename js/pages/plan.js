@@ -39,6 +39,7 @@ start((data, s) => {
       : `<button type="button" data-choose="${step.choose.code}">Show the ${step.choose.name} plan</button>`;
 
     const { delay, r } = run(x, s, 'plan');
+    $('help').hidden = testPlan(person, plan, delay).holds;
     $('chartTitle').textContent = `Savings left if you ${verb(x)} in ${monthDate(delay + 1)}`;
     drawChart($('chart'), [{ name: x.name, months: r.months }], s.savings);
     $('legend').innerHTML = [...new Set(r.months.map(m => m.phase))].map(p => `<li><i class="key ${p}"></i>${PHASE[p]}</li>`).join('');

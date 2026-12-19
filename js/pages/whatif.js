@@ -71,6 +71,7 @@ start((data, s) => {
     const included = [...Object.entries(changes).map(([id, v]) => changeText(id, v)), ...helpText(s.help)];
     $('included').textContent = included.length ? `Includes: ${included.join(', ')}.` : 'Nothing is ticked yet, so this matches your plan.';
     $('result').className = `sign big ${tone(t)}`; $('result').textContent = resultText(t);
+    $('help').hidden = t.holds;
     const d = deadline({ plan: t.plan, w: t.w });
     $('resultNote').textContent = `${t.holds ? `Starting in ${monthDate(month)} still works.` : `Starting in ${monthDate(month)} would not be enough.`} ${
       d.tone === 'date' ? `${included.length ? 'New deadline' : 'Deadline'}: ${lower(d.text)}.` : d.tone === 'ok' ? 'Any start month in the next two years works.' : 'No start month works in this scenario.'}`;

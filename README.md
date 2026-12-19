@@ -30,9 +30,10 @@ The model is [all-MiniLM-L6-v2](https://huggingface.co/Xenova/all-MiniLM-L6-v2),
 
 ```
 npm start        # then open http://localhost:8000
-npm install      # only needed for the two commands below
+npm install      # only needed for the eval and vendor commands
 npm test         # money math tests
-npm run eval     # AI matching check
+npm run eval     # AI matching check on our own sample sentences
+npm run eval:blind  # the same check on other people's words, see tests/blind/README.md
 npm run vendor   # recopy the AI runtime into vendor/ after changing its version
 ```
 
@@ -46,19 +47,25 @@ GitHub runs `npm test` on every push and checks that `vendor/` matches the publi
 - The AI runtime is stored in `vendor/`, and the model is fixed to one version, so a change on another server cannot change this site.
 - `npm start` is reachable only from your own computer.
 
+## Safety
+
+When a plan runs short, the Careers, Compare, What if and My plan pages show the same note: 211 for local help, 988 for emotional support, and FTC advice on choosing training and avoiding payday loans. It is always on the Sources page.
+
 ## Put it online with GitHub Pages
 
 Settings > Pages > Deploy from a branch > `main` and `/ (root)` > Save. There is no build step.
 
-## Test results, December 13, 2026
+## Test results, December 18, 2026
 
 | Check | Result |
 |---|---|
-| Tests of money math, what-ifs, saved answers, data files and security rules (December 18) | 46 of 46 pass |
+| Tests of money math, what-ifs, saved answers, data files and security rules and AI scoring | 53 of 53 pass |
 | AI picks the intended career first | 19 of 22 descriptions |
 | AI has the intended career in its top three | 22 of 22 descriptions |
+| Keyword matching picks the intended career first | 18 of 22 descriptions |
+| The site's final ranking, half skills and half AI, has it first | 17 of 22 descriptions |
 
-The 22 descriptions were written with the tool, not collected from real users, so this is a sanity check and not proof. Testing with real customer service workers is still to do.
+The 22 descriptions were written with the tool, not collected from real users, so this is a sanity check and not proof. On these sentences the AI is not clearly better than keyword matching. A [blind test](tests/blind/README.md) on other people's descriptions is ready to run. Testing with real customer service workers is still to do.
 
 ## Sources
 
