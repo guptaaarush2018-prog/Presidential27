@@ -1,7 +1,7 @@
 // Checks that the data files agree with each other and that the page keeps its security promises.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { PLANS, AVOID, STRENGTHS } from '../js/careers.js';
 import { decodeVectors } from '../js/match.js';
 import { NO_WAGE_TAX } from '../js/money.js';
@@ -30,14 +30,33 @@ test('names used in the code exist in the data', () => {
   for (const s of NO_WAGE_TAX) assert.ok(data.states.includes(s), s);
   for (const p of Object.values(PLANS)) for (const a of p.avoid) assert.ok(a in AVOID, a);
 });
-test('the page only runs its own code', () => {
-  const html = read('index.html'), app = read('js/app.js');
-  const policy = html.match(/Content-Security-Policy" content="([^"]+)"/)[1];
-  assert.match(policy, /default-src 'none'; script-src 'self' 'wasm-unsafe-eval';/);
-  assert.doesNotMatch(policy, /unsafe-inline|'unsafe-eval'/);
-  for (const [, url] of app.matchAll(/(?:import\(|from )'([^']+)'/g)) assert.ok(url.startsWith('.'), url);
-  assert.doesNotMatch(html + app, /\sstyle="/); // the policy blocks inline styles, so they would silently vanish
+const pages = readdirSync(new URL('..', import.meta.url)).filter(f => f.endsWith('.html'));
+const scripts = readdirSync(new URL('../js', import.meta.url), { recursive: true }).filter(f => f.endsWith('.js'));
+
+test('there are six pages and each links to all of them', () => {
+  assert.equal(pages.length, 6);
+  for (const f of pages) for (const other of pages) assert.ok(read(f).includes(`href="${other}"`), `${f} -> ${other}`);
+});
+test('every page only runs its own code', () => {
+  for (const f of pages) {
+    const html = read(f), policy = html.match(/Content-Security-Policy" content="([^"]+)"/)[1];
+    assert.match(policy, /default-src 'none'; script-src 'self'/, f);
+    assert.doesNotMatch(policy, /unsafe-inline|'unsafe-eval'/, f);
+    assert.doesNotMatch(html, /\sstyle="/, f); // the policy blocks inline styles, so they would silently vanish
+  }
+  for (const f of scripts) {
+    const code = read(`js/${f}`);
+    for (const [, url] of code.matchAll(/(?:import\(|from )'([^']+)'/g)) assert.ok(url.startsWith('.'), `${f}: ${url}`);
+    assert.doesNotMatch(code, /\sstyle="/, f);
+  }
+});
+test('every id a page script asks for is on its page', () => {
+  const pageOf = { situation: 'index' };
+  for (const f of scripts.filter(f => f.startsWith('pages'))) {
+    const name = f.slice(6, -3), html = read(`${pageOf[name] ?? name}.html`);
+    for (const [, id] of read(`js/${f}`).matchAll(/\$\('([A-Za-z]+)'\)/g)) assert.ok(html.includes(`id="${id}"`), `${f}: ${id}`);
+  }
 });
 test('every number box has a limit', () => {
-  for (const [tag] of read('index.html').matchAll(/<input[^>]+type="number"[^>]*>/g)) assert.match(tag, /max="\d+"/, tag);
+  for (const f of pages) for (const [tag] of read(f).matchAll(/<input[^>]+type="number"[^>]*>/g)) assert.match(tag, /max="\d+"/, tag);
 });

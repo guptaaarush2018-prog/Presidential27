@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources | Can I Afford to Switch?</title>
+<meta name="description" content="Data, method and limits behind the planner.">
+<meta name="theme-color" content="#00573C">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><img src="icon.svg" alt="" width="32" height="32">Can I afford to switch?</a>
+<nav aria-label="Planner"><a href="index.html">My situation</a><a href="exposure.html">AI exposure</a><a href="careers.html">Careers</a><a href="compare.html">Compare</a><a href="plan.html">My plan</a><a href="sources.html" aria-current="page">Sources</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p id="error" class="warning" role="alert"></p>
+<h1>Sources and method</h1>
+<section class="panel" aria-labelledby="h-data"><h2 id="h-data">Data</h2><ul class="rows">
+<li><strong>Pay:</strong> <a href="https://www.bls.gov/oes/" target="_blank" rel="noopener">U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics</a>, May 2025. Starting pay is your state's 25th percentile. Apprentice electricians are set at 75% of it, our estimate.</li>
+<li><strong>Skills and tasks:</strong> <a href="https://www.onetcenter.org/database.html" target="_blank" rel="noopener">O*NET 31.0 Database</a>, U.S. Department of Labor, Employment and Training Administration, used under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. We changed and combined some of it.</li>
+<li><strong>AI exposure:</strong> ratings from <a href="https://arxiv.org/abs/2303.10130" target="_blank" rel="noopener">GPTs are GPTs</a> (Eloundou and others, 2023).</li>
+<li><strong>Training time, cost and job search time:</strong> our estimates. Replace them with a real program's numbers on the Careers page.</li></ul></section>
+<section class="panel" aria-labelledby="h-method"><h2 id="h-method">Method</h2><ul class="rows">
+<li><strong>Start deadline:</strong> every start month for two years is tested. The deadline is the last one where savings stay at zero or above until the first new paycheck.</li>
+<li><strong>Match:</strong> how much of a career's important general skills your job already uses. If you describe yourself, half the score comes from how closely your words match its official tasks.</li>
+<li><strong>AI:</strong> the all-MiniLM-L6-v2 model compares your words with job tasks, inside your browser. All money math is ordinary code.</li>
+<li><strong>Taxes:</strong> 2026 federal tax for a single filer with no dependents, Social Security, Medicare, and the state percentage you enter.</li></ul></section>
+<section class="panel" aria-labelledby="h-limits"><h2 id="h-limits">Limits</h2><ul class="rows">
+<li>Unemployment benefits are treated as tax-free, but federal tax applies to them.</li>
+<li>Match scores leave out job knowledge, such as medical terms.</li>
+<li>AI exposure ratings describe tasks in 2023. They do not predict layoffs.</li>
+<li>This is a planning tool made by students. It is not financial or legal advice and cannot promise a job.</li></ul></section>
+</main>
+</body>
+</html>

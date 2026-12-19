@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare | Can I Afford to Switch?</title>
+<meta name="description" content="Compare training cost, time without pay, wages and savings for up to three careers.">
+<meta name="theme-color" content="#00573C">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><img src="icon.svg" alt="" width="32" height="32">Can I afford to switch?</a>
+<nav aria-label="Planner"><a href="index.html">My situation</a><a href="exposure.html">AI exposure</a><a href="careers.html">Careers</a><a href="compare.html" aria-current="page">Compare</a><a href="plan.html">My plan</a><a href="sources.html">Sources</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p id="sampleNote" class="notice" hidden>Showing sample numbers. <a href="index.html">Enter yours</a>.</p>
+<p id="error" class="warning" role="alert"></p>
+<h1>Compare</h1>
+<p id="empty" class="panel" hidden>No careers chosen. <a href="careers.html">Choose up to three</a>.</p>
+<div id="compare">
+<div class="toolbar"><p id="whenLabel">When training starts</p><div id="when" class="switch" role="group" aria-labelledby="whenLabel"><button type="button" data-start="now">Now</button><button type="button" data-start="last">At the deadline</button><button type="button" data-start="later">After the layoff</button></div><a href="careers.html">Change careers</a></div>
+<section class="panel scroll" tabindex="0" aria-label="Comparison table"><table id="table" class="compare"></table></section>
+<section class="panel" aria-labelledby="h-chart"><h2 id="h-chart">Savings left</h2><ul id="legend" class="legend"></ul><div id="chart" class="chart"></div>
+<details><summary>See every month</summary><div id="months" class="scroll tall" tabindex="0" role="region" aria-label="Month by month"></div></details></section>
+<p class="next"><a class="button" href="plan.html">Next: my plan</a></p>
+</div>
+</main>
+<noscript><p class="notice">This planner needs JavaScript.</p></noscript>
+<script type="module" src="js/pages/compare.js"></script>
+</body>
+</html>

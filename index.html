@@ -2,12 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- Only our own code can run, and the page can only contact this site and Hugging Face (the AI model download). -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self' https://huggingface.co https://*.hf.co; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Can I Afford to Switch?</title>
-<meta name="description" content="Plan for an AI layoff while you still have a paycheck. See which careers fit your skills and the last month you could start training before your savings won't cover it.">
+<title>My situation | Can I Afford to Switch?</title>
+<meta name="description" content="Enter your pay, savings, bills and skills to plan a career switch before an AI layoff.">
 <meta name="theme-color" content="#00573C">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
@@ -15,96 +14,52 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#results">Skip to results</a>
-<header>
-  <div class="sign hero">
-    <h1>Can I afford to switch?</h1>
-    <p>If AI took your job, would you have time to train for a new one? Find the last month you could start before your savings won't cover it. Made for customer service reps.</p>
-  </div>
-</header>
-
-<main>
-  <form id="form" autocomplete="off" novalidate>
-    <p class="sample" id="sample">These are sample numbers. Change them to yours and the results update.</p>
-
-    <fieldset>
-      <legend>Your money</legend>
-      <label for="state">Where you live</label>
-      <select id="state"></select>
-      <label for="currentPay">Pay before taxes, per year</label>
-      <div class="money"><input id="currentPay" type="number" inputmode="numeric" min="0" max="500000" step="500" value="40000"></div>
-      <label for="savings">Savings you could use</label>
-      <div class="money"><input id="savings" type="number" inputmode="numeric" min="0" max="10000000" step="100" value="6000"></div>
-      <label for="bills">Bills and spending, per month</label>
-      <div class="money"><input id="bills" type="number" inputmode="numeric" min="0" max="100000" step="50" value="2500"></div>
-      <label for="otherIncome">Other household income, per month after tax</label>
-      <div class="money"><input id="otherIncome" type="number" inputmode="numeric" min="0" max="100000" step="50" value="0"></div>
-    </fieldset>
-
-    <fieldset>
-      <legend>If the layoff came</legend>
-      <label for="layoffMonth">Last month with your current pay: <output id="layoffOut" for="layoffMonth"></output></label>
-      <input id="layoffMonth" type="range" min="0" max="18" value="6">
-      <p class="hint">Nobody can know this. Try a few.</p>
-      <label for="benefit">Unemployment benefits, per month</label>
-      <div class="money"><input id="benefit" type="number" inputmode="numeric" min="0" max="100000" step="50" value="1200"></div>
-      <label for="benefitMonths">Months of benefits</label>
-      <input id="benefitMonths" type="number" inputmode="numeric" min="0" max="12" value="4">
-      <p class="hint">Amounts and rules differ by state, including whether you can train while collecting. <a href="https://www.careeronestop.org/WorkerReEmployment/UnemploymentBenefits/unemployment-benefits.aspx" target="_blank" rel="noopener">Find your state's rules</a>.</p>
-      <label for="healthCost">Extra health insurance cost while out of work, per month</label>
-      <div class="money"><input id="healthCost" type="number" inputmode="numeric" min="0" max="100000" step="25" value="150"></div>
-      <label for="stateRate">State and local income tax, percent of pay</label>
-      <input id="stateRate" type="number" inputmode="decimal" min="0" max="15" step="0.5" value="0">
-      <p class="hint" id="taxHint"></p>
-    </fieldset>
-
-    <fieldset>
-      <legend>You</legend>
-      <p class="group" id="strongLabel">What are you especially good at?</p>
-      <div class="ticks" id="strengths" role="group" aria-labelledby="strongLabel"></div>
-      <p class="group" id="avoidLabel">What would you rather avoid?</p>
-      <div class="ticks" id="avoid" role="group" aria-labelledby="avoidLabel"></div>
-      <label for="about">In your own words, what do you do well or enjoy, at work or at home?</label>
-      <textarea id="about" rows="4" maxlength="600" placeholder="I fix my family's computers and I stay calm with upset callers."></textarea>
-      <button type="button" id="matchBtn">Match my words to careers</button>
-      <p class="hint" id="matchStatus" role="status">An AI model reads this inside your browser. Your words are not sent anywhere. The first match downloads the model and the code that runs it, up to 40 MB.</p>
-    </fieldset>
-  </form>
-
-  <section id="results" aria-label="Results">
-    <div class="results-head">
-      <h2>Three places you could go</h2>
-      <div class="switcher" role="group" aria-label="When training starts">
-        <button type="button" data-start="now" aria-pressed="true">Start now</button>
-        <button type="button" data-start="last" aria-pressed="false">Start at the deadline</button>
-        <button type="button" data-start="later" aria-pressed="false">Wait for the layoff</button>
-      </div>
-    </div>
-    <p id="inputWarning" class="warning" role="status"></p>
-    <p id="summary" class="summary" aria-live="polite"></p>
-    <div id="cards"></div>
-    <section class="week" id="week" aria-label="This week"></section>
-    <section class="tasks">
-      <h2>What AI can already speed up in your job</h2>
-      <p id="taskIntro"></p>
-      <div id="taskList"></div>
-    </section>
-    <section class="method">
-      <h2>Where these numbers come from</h2>
-      <ul>
-        <li><strong>Pay:</strong> U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics, May 2025. Starting pay is the 25th percentile in your state, meaning three quarters of workers there earn more. Apprentice electricians start at 75% of that, which is our estimate.</li>
-        <li><strong>Skills and tasks:</strong> O*NET 31.0 Database, U.S. Department of Labor, Employment and Training Administration, used under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. We changed and combined some of it.</li>
-        <li><strong>AI exposure:</strong> ratings published with "<a href="https://arxiv.org/abs/2303.10130" target="_blank" rel="noopener">GPTs are GPTs</a>" (Eloundou and others, 2023). They rate tasks AI could speed up. They do not predict layoffs.</li>
-        <li><strong>Training time, training cost and job search time:</strong> our starting guesses. Replace them with a real program's numbers under each career.</li>
-        <li><strong>Start deadline:</strong> we test every start month for the next two years and keep the last one where savings stay at zero or above until the first new paycheck. It leaves no cushion, so treat it as the latest date and aim earlier.</li>
-        <li><strong>Taxes:</strong> 2026 federal tax for a single filer with no dependents, plus Social Security and Medicare. State tax is the percentage you enter.</li>
-        <li><strong>Skill overlap:</strong> how much of a career's important general skills your job already uses. It leaves out job knowledge, such as medical terms, so 100% does not mean you are ready on day one. If you describe yourself, half the score comes from how closely your words match that career's official tasks.</li>
-      </ul>
-      <p>This is a planning tool made by students. It is not financial or legal advice, and it cannot promise a job. Nothing you type is saved.</p>
-    </section>
-  </section>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><img src="icon.svg" alt="" width="32" height="32">Can I afford to switch?</a>
+<nav aria-label="Planner"><a href="index.html" aria-current="page">My situation</a><a href="exposure.html">AI exposure</a><a href="careers.html">Careers</a><a href="compare.html">Compare</a><a href="plan.html">My plan</a><a href="sources.html">Sources</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p id="sampleNote" class="notice" hidden>These are sample numbers. Change them to yours.</p>
+<p id="error" class="warning" role="alert"></p>
+<h1>My situation</h1>
+<p class="intro">For customer service representatives. Your answers stay in this browser tab and are deleted when you close it.</p>
+<form id="form" autocomplete="off" novalidate>
+<div class="columns">
+<section class="panel" aria-labelledby="h-money"><h2 id="h-money">Your job and money</h2>
+<p class="fixed">Job: <strong>Customer service representative</strong></p>
+<label for="state">Where you live</label><select id="state"></select>
+<label for="currentPay">Pay before taxes, per year</label><div class="money"><input id="currentPay" type="number" inputmode="decimal" min="0" max="500000" step="500"></div>
+<label for="savings">Savings you could use</label><div class="money"><input id="savings" type="number" inputmode="decimal" min="0" max="10000000" step="100"></div>
+<label for="bills">Bills and spending, per month</label><div class="money"><input id="bills" type="number" inputmode="decimal" min="0" max="100000" step="50"></div>
+<label for="otherIncome">Other household income, per month after tax</label><div class="money"><input id="otherIncome" type="number" inputmode="decimal" min="0" max="100000" step="50"></div>
+</section>
+<section class="panel" aria-labelledby="h-layoff"><h2 id="h-layoff">If a layoff came</h2>
+<label for="layoffMonth">Last month with your current pay: <output id="layoffOut" for="layoffMonth"></output></label>
+<input id="layoffMonth" type="range" min="0" max="18">
+<label for="benefit">Unemployment benefits, per month</label><div class="money"><input id="benefit" type="number" inputmode="decimal" min="0" max="100000" step="50"></div>
+<label for="benefitMonths">Months of benefits</label><input id="benefitMonths" type="number" inputmode="decimal" min="0" max="12" step="1">
+<p class="hint">Rules differ by state, including whether you can train while collecting. <a href="https://www.careeronestop.org/WorkerReEmployment/UnemploymentBenefits/unemployment-benefits.aspx" target="_blank" rel="noopener">Check your state</a>.</p>
+<label for="healthCost">Extra health insurance while out of work, per month</label><div class="money"><input id="healthCost" type="number" inputmode="decimal" min="0" max="100000" step="25"></div>
+<label for="stateRate">State and local income tax, percent of pay</label><input id="stateRate" type="number" inputmode="decimal" min="0" max="15" step="0.5">
+<p class="hint" id="taxHint"></p>
+</section>
+<section class="panel" aria-labelledby="h-you"><h2 id="h-you">Your skills</h2>
+<p class="group" id="strongLabel">Especially good at</p><div class="ticks" id="strengths" role="group" aria-labelledby="strongLabel"></div>
+<p class="group" id="avoidLabel">Rather avoid</p><div class="ticks" id="avoid" role="group" aria-labelledby="avoidLabel"></div>
+</section>
+</div>
+<section class="panel" aria-labelledby="h-words"><h2 id="h-words">Match in your own words</h2>
+<label for="about">What do you do well or enjoy, at work or at home?</label>
+<textarea id="about" rows="3" maxlength="600" placeholder="I fix my family's computers and I stay calm with upset callers."></textarea>
+<button type="button" id="matchBtn">Match my words to careers</button>
+<p class="hint" id="matchStatus" role="status">An AI model reads this inside your browser, so your words are not sent anywhere. The first match downloads up to 40 MB.</p>
+</section>
+<p id="inputWarning" class="warning" role="status"></p>
+</form>
+<p class="next"><button type="button" id="reset" class="plain">Clear my answers</button><a class="button" href="exposure.html">Next: AI exposure</a></p>
 </main>
-<noscript><p>This planner needs JavaScript to run its calculations.</p></noscript>
-<script type="module" src="js/app.js"></script>
+<noscript><p class="notice">This planner needs JavaScript.</p></noscript>
+<script type="module" src="js/pages/situation.js"></script>
 </body>
 </html>

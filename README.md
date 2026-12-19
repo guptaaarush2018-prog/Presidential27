@@ -6,11 +6,14 @@ Built for the 2026-27 Presidential SI Challenge, Trailblazer track.
 
 ## What it does
 
-1. The user enters pay, savings, bills and state, and picks a month the layoff might happen.
-2. It ranks 11 careers by shared skills. An AI model can also match the user's own words to each career's official tasks.
-3. For the top three, it tests every start month over two years and finds the last one that works. If none works, it shows how much more money is needed.
-4. It charts savings for starting now, starting at the deadline, or waiting for the layoff.
-5. It gives one thing to do this week.
+| Page | What it is for |
+|---|---|
+| My situation (`index.html`) | State, pay, savings, bills, layoff timing, skills, and a description in your own words |
+| AI exposure | Which customer service tasks AI could speed up, and how 11 other careers compare |
+| Careers | All 11 careers with match, start deadline and program numbers you can replace |
+| Compare | Up to three careers side by side, with a savings chart |
+| My plan | The start deadline, which start months work, and one thing to do this week |
+| Sources | Data, method and limits |
 
 ## What AI does, and does not do
 
@@ -35,8 +38,8 @@ GitHub runs `npm test` on every push and checks that `vendor/` matches the publi
 
 ## Security and privacy
 
-- There are no accounts, cookies or server. Nothing typed into the page is saved or sent.
-- A Content Security Policy in `index.html` lets the page run only code from this site. It can contact only this site and Hugging Face, which hosts the AI model. Hugging Face can see a visitor's IP address during that download, but not what they typed.
+- There are no accounts, cookies or server. Nothing typed is sent anywhere. Answers are kept in the browser tab (`sessionStorage`) so the pages can share them, and are deleted when the tab closes.
+- A Content Security Policy on every page lets it run only code from this site. Only `index.html` can also contact Hugging Face, which hosts the AI model. Hugging Face can see a visitor's IP address during that download, but not what they typed.
 - The AI runtime is stored in `vendor/`, and the model is fixed to one version, so a change on another server cannot change this site.
 - `npm start` is reachable only from your own computer.
 
@@ -48,7 +51,7 @@ Settings > Pages > Deploy from a branch > `main` and `/ (root)` > Save. There is
 
 | Check | Result |
 |---|---|
-| Tests of money math, matching, data files and security rules (December 18) | 28 of 28 pass |
+| Tests of money math, matching, data files and security rules (December 18) | 35 of 35 pass |
 | AI picks the intended career first | 19 of 22 descriptions |
 | AI has the intended career in its top three | 22 of 22 descriptions |
 
@@ -93,4 +96,4 @@ Claude Code wrote the first version of the website, tests and this README from t
 
 ## Files
 
-`js/money.js` money math, `js/match.js` matching, `js/careers.js` training guesses, `js/app.js` page, `data/` built data, `vendor/` copied AI runtime, `tools/` scripts that built the data, `tests/` checks.
+`*.html` the six pages, `js/pages/` one script per page, `js/model.js` ranking, deadlines and next steps, `js/money.js` money math, `js/match.js` matching, `js/careers.js` training guesses, `js/store.js` saved answers, `js/chart.js` chart, `data/` built data, `vendor/` copied AI runtime, `tools/` scripts that built the data, `tests/` checks.
