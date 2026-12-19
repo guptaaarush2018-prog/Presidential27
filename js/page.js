@@ -30,7 +30,7 @@ export async function start(main) {
 function movedNote(s) {
   const note = document.createElement('p');
   note.id = 'movedNote'; note.className = 'notice';
-  note.innerHTML = 'A new month has started, so we moved your dates forward. <a href="index.html">Update your savings</a>. <button type="button" class="plain">My savings are up to date</button>';
+  note.innerHTML = 'A new month has started, so we moved your dates forward. <a href="situation.html">Update your savings</a>. <button type="button" class="plain">My savings are up to date</button>';
   note.querySelector('button').addEventListener('click', () => { s.stale = false; save(s); note.remove(); });
   $('main').prepend(note);
 }

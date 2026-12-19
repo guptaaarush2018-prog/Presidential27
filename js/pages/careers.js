@@ -25,7 +25,7 @@ start((data, s) => {
         <p>${deadlineNote(x, s)}</p>
         <p>${exposureNote(x.c, data)}.${x.gaps.length ? ` Skills to build: ${x.gaps.slice(0, 3).join(', ').toLowerCase()}.` : ''}</p>
         ${x.task ? `<p>Your words came closest to this official task: "${esc(x.task)}"</p>` : ''}
-        <p>Training time, cost and job search are estimates. Enter a real program's numbers to replace them.</p>
+        <p>Training time and cost are the middle of up to three published programs, before aid. Job search is a typical 3 months. Enter a real program's numbers to replace them.</p>
         <div class="edit">${FIELDS.map(([k, l]) => `<label>${l}<input type="number" min="0" max="${EDIT_LIMITS[k]}" id="${x.code}-${k}" data-edit="${k}" value="${x.plan[k]}"></label>`).join('')}</div>
         <p>${link(`https://www.onetonline.org/link/summary/${x.code}`, 'Read the official job profile')}</p>
       </details></li>`;

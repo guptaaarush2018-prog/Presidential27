@@ -164,3 +164,53 @@ textarea{resize:vertical}
 }
 .printOnly{display:none}
 @media print{.printOnly{display:block;font-weight:700;margin-bottom:.75rem}.top,.toolbar,.week button,details,#addOwn,.own button,.own .blank,#movedNote,.panel .hint a{display:none}.panel,.week,.own li,.rows li{break-inside:avoid}.own textarea{border:0;padding:0;resize:none}body{background:#fff}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+/* Home page */
+.home main{padding-block:0}
+.brand[aria-current]{color:#fff}
+.lead{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1.5rem 3.5rem;align-items:end;padding-block:3.5rem 2.5rem}
+.lead h1{font-size:clamp(2.4rem,6vw,4.25rem);font-weight:900;line-height:1.02;letter-spacing:-.02em;max-width:14ch;text-wrap:balance}
+.lead div>p:first-child{font-size:1.15rem;line-height:1.5}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;margin-top:1.25rem}
+.actions a:not(.button){font-weight:700}
+.home .button{padding:.7rem 1.4rem}
+.try{padding-bottom:4rem}
+.try>h2{margin-bottom:.25rem}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:0 2rem;align-items:start;margin-bottom:2.75rem}
+.controls label{display:flex;justify-content:space-between;gap:1rem}
+.controls output{font-weight:800}
+.controls input[type=range],.controls select{height:2.6rem}
+/* The one big highway guide sign: white inner border, exit tab on the top right. */
+.guide{position:relative;background:var(--green);color:#fff;border-radius:16px;padding:2rem clamp(1rem,4vw,2.5rem) 1.25rem;outline:3px solid #fff;outline-offset:-9px}
+.exit{position:absolute;right:1.75rem;bottom:100%;background:var(--yellow);color:var(--ink);border-radius:8px 8px 0 0;padding:.4rem 1rem .25rem;font-weight:800}
+.exit.shut{background:#fff;color:var(--red);box-shadow:inset 0 3px var(--red)}
+.signLabel{font-size:1.1rem;font-weight:700}
+.signDate{font-size:clamp(2.6rem,9vw,6rem);font-weight:900;line-height:1.05;letter-spacing:-.02em}
+.signNote{max-width:62ch;min-height:3em;line-height:1.45;margin-top:.25rem}
+.road{display:flex;align-items:flex-end;gap:3px;height:4.25rem;margin-top:1rem;border-bottom:3px solid #fff}
+.road i{flex:1;height:1.6rem;margin-bottom:6px;border-radius:3px;transition:background-color .2s,height .2s}
+.road .open,.roadKey .open{background:#fff}
+.road .last,.roadKey .last{background:var(--yellow)}
+.road .last{height:3.6rem}
+.road .closed,.roadKey .closed{background:#ffffff2e}
+.ends{display:flex;justify-content:space-between;font-weight:700;font-size:.9rem;margin-top:.35rem}
+.roadKey{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;font-size:.9rem;margin-top:.75rem}
+.roadKey i{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;margin-right:.4rem}
+.try>.hint{margin-top:.85rem}
+.tools{background:#fff;border-block:1px solid var(--line);padding-block:3.5rem}
+.tools h2,.trust h2{font-size:clamp(1.5rem,3vw,2rem);max-width:22ch}
+.tools ul{margin-top:1.5rem;border-top:3px solid var(--ink)}
+.tools li{border-bottom:1px solid var(--line)}
+.tools a{display:grid;grid-template-columns:14rem minmax(0,1fr);gap:.25rem 2rem;align-items:baseline;padding:1.15rem .75rem;color:var(--ink);text-decoration:none}
+.tools strong{font-size:1.35rem;font-weight:800;color:var(--green)}
+.tools a:hover{background:var(--yellow)}.tools a:hover strong{color:var(--ink)}
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem 2.5rem;padding-block:3.5rem}
+.trust h2{grid-column:1/-1}
+.trust h3{margin:0 0 .35rem}
+.foot{background:var(--ink);color:#fff;padding-block:1.5rem}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem}
+.foot a{color:#fff}
+@media(max-width:800px){.lead{grid-template-columns:1fr;padding-block:2rem}.trust{grid-template-columns:1fr}}
+@media(max-width:600px){.tools a{grid-template-columns:1fr}.road{gap:2px}}
+/* One-row header on the home page when there is room. */
+@media(min-width:960px){.home .top .wrap{display:flex;justify-content:space-between;align-items:center}.home .brand{padding-block:.9rem}.home nav a{border-radius:8px;padding:.45rem .7rem}}

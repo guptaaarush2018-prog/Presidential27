@@ -13,7 +13,7 @@ start((data, s) => {
     $('table').innerHTML = `<thead><tr><td></td>${rows.map((r, i) => `<th scope="col"><i class="key s${i}"></i>${r.x.name}</th>`).join('')}</tr></thead><tbody>
       ${line('Start deadline', ({ x }) => { const d = deadline(x); return `<span class="sign ${d.tone}">${d.text}</span>`; })}
       ${line('Starting month shown', r => monthDate(r.delay + 1))}
-      ${line('Training cost after aid', ({ x }) => usd(x.plan.cost))}
+      ${line('Training cost', ({ x }) => usd(x.plan.cost))}
       ${line('Months of training', ({ x }) => x.plan.trainMonths || 'Paid on the job')}
       ${line('Months with no paycheck', ({ r }) => r.joblessMonths)}
       ${line('Savings run out', ({ r }) => r.runOut ? monthDate(r.runOut) : 'No')}

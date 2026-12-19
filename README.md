@@ -8,7 +8,8 @@ Built for the 2026-27 Presidential SI Challenge, Trailblazer track.
 
 | Page | What it is for |
 |---|---|
-| My situation (`index.html`) | State, pay, savings, bills, layoff timing, skills, and a description in your own words |
+| Home (`index.html`) | What the site does, and a preview of the start deadline |
+| My situation (`situation.html`) | State, pay, savings, bills, layoff timing, skills, and a description in your own words |
 | AI exposure | Which customer service tasks AI could speed up, and how 11 other careers compare |
 | Careers | All 11 careers with match, start deadline and program numbers you can replace |
 | Compare | Up to three careers side by side, with a savings chart |
@@ -41,7 +42,7 @@ GitHub runs `npm test` on every push and checks that `vendor/` matches the publi
 
 - There are no accounts, cookies or server. Nothing typed is sent anywhere. Answers are kept in the browser tab (`sessionStorage`) so the pages can share them, and are deleted when the tab closes.
 - "Remember my answers on this device" is off unless the user turns it on. It keeps a second copy in `localStorage` until they press "Clear my answers" or turn it off. It warns against using it on a shared or work computer. In a later month, saved dates move forward and the site asks for new savings.
-- A Content Security Policy on every page lets it run only code from this site. Only `index.html` can also contact Hugging Face, which hosts the AI model. Hugging Face can see a visitor's IP address during that download, but not what they typed.
+- A Content Security Policy on every page lets it run only code from this site. Only `situation.html` can also contact Hugging Face, which hosts the AI model. Hugging Face can see a visitor's IP address during that download, but not what they typed.
 - The AI runtime is stored in `vendor/`, and the model is fixed to one version, so a change on another server cannot change this site.
 - `npm start` is reachable only from your own computer.
 
@@ -83,7 +84,7 @@ We did not see a start deadline for each career on these pages. **To do:** run t
 
 ## Known limits
 
-- **Training time, training cost and job search time are our guesses.** Each needs a real source before the project is submitted. Users can replace them.
+- **Training time and cost come from a small sample:** up to three published programs per career, at list price before aid. Job search time is 3 months for every career, rounded up from a BLS median for office workers. Sources are in [TRAINING_SOURCES.md](TRAINING_SOURCES.md). Users can replace all three.
 - The federal tax figures in `js/money.js` are for 2026, checked December 18, 2026 against [IRS Rev. Proc. 2025-32](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf) and the [Social Security wage base notice](https://www.federalregister.gov/documents/full_text/text/2025/11/03/2025-19763.txt). They need updating for 2027.
 - Unemployment benefits are treated as tax-free, but federal tax applies to them.
 - A surprise bill is assumed to arrive right away, the hardest time for it.
@@ -99,4 +100,4 @@ Claude Code wrote the first version of the website, tests and this README from t
 
 ## Files
 
-`*.html` the seven pages, `js/pages/` one script per page, `js/model.js` ranking, deadlines and next steps, `js/money.js` money math, `js/whatif.js` worries and breaking points, `js/match.js` matching, `js/careers.js` training guesses, `js/store.js` saved answers, `js/chart.js` chart, `data/` built data, `vendor/` copied AI runtime, `tools/` scripts that built the data, `tests/` checks.
+`*.html` the eight pages, `js/pages/` one script per page, `js/model.js` ranking, deadlines and next steps, `js/money.js` money math, `js/whatif.js` worries and breaking points, `js/match.js` matching, `js/careers.js` training figures, `js/store.js` saved answers, `js/chart.js` chart, `data/` built data, `vendor/` copied AI runtime, `tools/` scripts that built the data, `tests/` checks.

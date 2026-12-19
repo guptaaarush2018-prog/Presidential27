@@ -33,8 +33,8 @@ test('names used in the code exist in the data', () => {
 const pages = readdirSync(new URL('..', import.meta.url)).filter(f => f.endsWith('.html'));
 const scripts = readdirSync(new URL('../js', import.meta.url), { recursive: true }).filter(f => f.endsWith('.js'));
 
-test('there are seven pages and each links to all of them', () => {
-  assert.equal(pages.length, 7);
+test('there are eight pages and each links to all of them', () => {
+  assert.equal(pages.length, 8);
   for (const f of pages) for (const other of pages) assert.ok(read(f).includes(`href="${other}"`), `${f} -> ${other}`);
 });
 test('every page only runs its own code', () => {
@@ -51,7 +51,7 @@ test('every page only runs its own code', () => {
   }
 });
 test('every id a page script asks for is on its page', () => {
-  const pageOf = { situation: 'index' };
+  const pageOf = { home: 'index' };
   for (const f of scripts.filter(f => f.startsWith('pages'))) {
     const name = f.slice(6, -3), html = read(`${pageOf[name] ?? name}.html`);
     for (const [, id] of read(`js/${f}`).matchAll(/\$\('([A-Za-z]+)'\)/g)) assert.ok(html.includes(`id="${id}"`), `${f}: ${id}`);
