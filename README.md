@@ -1,6 +1,10 @@
 # Can I Afford to Switch?
 
-A free website that helps customer service reps plan for an AI layoff while they still have a paycheck. It suggests three careers that use skills they already have, then gives each one a deadline: **the last month they could start training before their savings won't cover it.**
+**[Try it here →](https://guptaaarush2018-prog.github.io/Presidential27/)**
+
+If you work in customer service and you're worried about AI taking your job, "learn a new skill" isn't much help. The harder question is whether you can afford to, and how long you can wait.
+
+This free website answers that. It suggests three careers that use skills you already have, then gives each one a deadline: **the last month you could start training before your savings won't cover it.** The idea is to plan while you still have a paycheck.
 
 Built for the 2026-27 Presidential SI Challenge, Trailblazer track.
 
@@ -51,10 +55,6 @@ GitHub runs `npm test` on every push and checks that `vendor/` matches the publi
 
 When a plan runs short, the Careers, Compare, What if and My plan pages show the same note: 211 for local help, 988 for emotional support, and FTC advice on choosing training and avoiding payday loans. It is always on the Sources page.
 
-## Put it online with GitHub Pages
-
-Settings > Pages > Deploy from a branch > `main` and `/ (root)` > Save. There is no build step.
-
 ## Test results, December 18, 2026
 
 | Check | Result |
@@ -103,7 +103,7 @@ We did not see a start deadline for each career on these pages. **To do:** run t
 
 ## AI tools used to make this
 
-Claude Code wrote the first version of the website, tests and this README from the team's idea. Add every other tool the team uses here.
+Claude Code wrote the first version of the website, tests and this README from the team's idea.
 
 ## Files
 
