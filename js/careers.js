@@ -15,3 +15,12 @@ export const PLANS = {
 };
 export const AVOID = { blood: 'Blood and needles', physical: 'Heavy or outdoor work', hours: 'Nights and weekends', commission: 'Pay based on sales' };
 export const STRENGTHS = ['Active Listening', 'Speaking', 'Writing', 'Reading Comprehension', 'Mathematics', 'Critical Thinking', 'Troubleshooting', 'Persuasion', 'Time Management', 'Service Orientation'];
+// Expected change in U.S. jobs, 2025 to 2035: BLS projections as grouped by O*NET OnLine, read December 19, 2026.
+export const OUTLOOK = {
+  '15-1232.00': 'shrink', '29-2052.00': 'faster', '31-9092.00': 'fastest', '47-2111.00': 'fastest', '41-3021.00': 'average', '29-2072.00': 'fastest',
+  '43-5031.00': 'average', '31-9097.00': 'fastest', '23-2011.00': 'flat', '49-9021.00': 'fastest', '21-1093.00': 'fastest',
+};
+export const OUTLOOK_TEXT = {
+  shrink: 'Expected to shrink', flat: 'Little or no change', average: 'Average growth (3% to 4%)',
+  faster: 'Faster than average (5% to 6%)', fastest: 'Much faster than average (7% or more)',
+};

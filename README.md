@@ -59,7 +59,7 @@ When a plan runs short, the Careers, Compare, What if and My plan pages show the
 
 | Check | Result |
 |---|---|
-| Tests of money math, what-ifs, saved answers, data files and security rules and AI scoring | 53 of 53 pass |
+| Tests of money math, what-ifs, saved answers, data files and security rules and AI scoring | 54 of 54 pass |
 | AI picks the intended career first | 19 of 22 descriptions |
 | AI has the intended career in its top three | 22 of 22 descriptions |
 | Keyword matching picks the intended career first | 18 of 22 descriptions |
@@ -74,6 +74,7 @@ The 22 descriptions were written with the tool, not collected from real users, s
 | Wages by state, May 2025 | [BLS Occupational Employment and Wage Statistics](https://www.bls.gov/oes/) |
 | Skills and tasks | [O*NET 31.0 Database](https://www.onetcenter.org/database.html), U.S. Department of Labor, Employment and Training Administration, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Modified. |
 | AI exposure of tasks | [GPTs are GPTs](https://github.com/openai/GPTs-are-GPTs), Eloundou and others, 2023, MIT License |
+| Job growth, 2025 to 2035 | BLS projections, grouped by [O*NET OnLine](https://www.onetonline.org/) |
 | AI runtime in `vendor/` | [Transformers.js](https://github.com/huggingface/transformers.js), Apache 2.0, and [ONNX Runtime](https://github.com/microsoft/onnxruntime), MIT |
 | Typeface | Overpass, SIL Open Font License |
 
@@ -100,6 +101,8 @@ We did not see a start deadline for each career on these pages. **To do:** run t
 - Starting pay is the state's 25th percentile wage. Some beginners earn less.
 - AI exposure ratings are from 2023. They describe tasks, not layoffs.
 - Skill overlap covers general skills, not job knowledge.
+- The ranking ignores AI exposure and job growth. A career that is about as exposed as customer service, or expected to shrink, gets a visible note instead. IT support gets both.
+- Deadlines before a layoff assume the person can train around a full-time job. The site does not check class schedules.
 
 ## AI tools used to make this
 

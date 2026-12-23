@@ -1,6 +1,6 @@
 import { $, start } from '../page.js';
 import { save } from '../store.js';
-import { allCareers, picks, run, deadline, exposureNote, usd, monthDate } from '../model.js';
+import { allCareers, picks, run, deadline, exposureNote, outlookText, usd, monthDate } from '../model.js';
 import { drawChart, monthTable } from '../chart.js';
 
 start((data, s) => {
@@ -24,6 +24,7 @@ start((data, s) => {
       ${line('Left each month after bills', ({ r }) => usd(r.monthlyAfter))}
       ${line('Match with your skills', ({ x }) => `${Math.round(x.fit * 100)}%`)}
       ${line('AI exposure', ({ x }) => exposureNote(x.c, data))}
+      ${line('U.S. jobs, 2025 to 2035', ({ x }) => outlookText(x))}
     </tbody>`;
     $('legend').innerHTML = rows.map((r, i) => `<li><i class="key s${i}"></i>${r.x.name}</li>`).join('');
     drawChart($('chart'), rows.map(r => ({ name: r.x.name, months: r.r.months })), s.savings);

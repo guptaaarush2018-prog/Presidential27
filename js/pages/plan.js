@@ -1,6 +1,6 @@
 import { $, esc, link, start } from '../page.js';
 import { save, MAX_OWN_PLANS } from '../store.js';
-import { allCareers, chosenCareer, run, deadline, deadlineNote, weekStep, usd, verb, personOf, monthDate, monthShort, activeWorries, worryValue, breakText, ACTIONS } from '../model.js';
+import { allCareers, chosenCareer, run, deadline, deadlineNote, caution, weekStep, usd, verb, personOf, monthDate, monthShort, activeWorries, worryValue, breakText, ACTIONS } from '../model.js';
 import { applyChanges, testPlan, smallestCut, planStart } from '../whatif.js';
 import { LATEST_START, simulate } from '../money.js';
 import { drawChart, monthTable, PHASE } from '../chart.js';
@@ -17,7 +17,8 @@ start((data, s) => {
 
     const d = deadline(x);
     $('sign').className = `sign big ${d.tone}`; $('sign').textContent = d.text;
-    $('note').textContent = deadlineNote(x, s);
+    const risk = caution(x, data);
+    $('note').textContent = deadlineNote(x, s) + (risk ? ` Before you pay for training: ${risk[0].toLowerCase()}${risk.slice(1)}.` : '');
 
     // One square per start month: does savings stay at zero or above until the first new paycheck?
     const person = personOf(s), { plan } = x, mine = planStart(x.w, s.startMonth);

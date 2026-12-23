@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { clean, DEFAULTS } from '../js/store.js';
-import { allCareers, picks, best, weekStep, run } from '../js/model.js';
+import { allCareers, picks, best, weekStep, run, caution, outlookText } from '../js/model.js';
+import { PLANS } from '../js/careers.js';
 const data = JSON.parse(readFileSync(new URL('../data/data.json', import.meta.url)));
 const state = over => ({ ...clean(null), ...over });
 
@@ -37,4 +38,11 @@ test('no one is told to fund training for a job that cannot cover their bills', 
 test('the latest start runs without running out', () => {
   const s = state(), list = allCareers(data, s), x = best(list);
   assert.equal(run(x, s, 'last').r.runOut, null);
+});
+test('suggestions that may be no safer than the current job say so', () => {
+  const s = state(), list = allCareers(data, s), of = name => caution(list.find(x => x.name === name), data);
+  assert.ok(Object.keys(PLANS).every(code => outlookText({ code })));
+  assert.match(of('IT support specialist'), /shrink.*exposed to AI/);
+  assert.match(of('911 dispatcher'), /^About as exposed/);
+  assert.equal(of('Phlebotomist'), '');
 });

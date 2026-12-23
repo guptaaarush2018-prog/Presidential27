@@ -1,6 +1,6 @@
 // Turns the person's answers into ranked careers, deadlines and next steps. No page code here.
 import { simulate, startWindow, horizonFor, takeHomeMonthly } from './money.js';
-import { PLANS, AVOID } from './careers.js';
+import { PLANS, AVOID, OUTLOOK, OUTLOOK_TEXT } from './careers.js';
 import { WORRIES, applies, breakingPoint, planStart } from './whatif.js';
 import { skillFit, blend } from './match.js';
 
@@ -28,6 +28,15 @@ export function planFor(c, s) {
 export function exposureNote(c, data) {
   const d = c.exposure - data.csr.exposure;
   return d < -.15 ? 'Less exposed to AI than your job now' : d > .15 ? 'More exposed to AI than your job now' : 'About as exposed to AI as your job now';
+}
+
+export const outlookText = x => OUTLOOK_TEXT[OUTLOOK[x.code]];
+
+// Says so when a suggested job may not be much safer than the one the person has now. It does not change the ranking.
+export function caution(x, data) {
+  const shrinking = OUTLOOK[x.code] === 'shrink', exposed = data.csr.exposure - x.c.exposure <= .15;
+  return shrinking && exposed ? 'Expected to shrink, and about as exposed to AI as your job now'
+    : shrinking ? 'Jobs expected to shrink by 2035' : exposed ? 'About as exposed to AI as your job now' : '';
 }
 
 // Every career, best match first. Ones the person wants to avoid go last and are never "top".

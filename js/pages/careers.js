@@ -1,6 +1,6 @@
 import { $, esc, link, start } from '../page.js';
 import { save, EDIT_LIMITS } from '../store.js';
-import { allCareers, picks, deadline, deadlineNote, exposureNote, usd } from '../model.js';
+import { allCareers, picks, deadline, deadlineNote, exposureNote, outlookText, caution, usd } from '../model.js';
 
 const FIELDS = [['trainMonths', 'Months of training'], ['cost', 'Cost after aid ($)'], ['searchMonths', 'Months to find a job'], ['startPay', 'Starting pay ($ a year)']];
 const SORTS = {
@@ -12,18 +12,19 @@ const SORTS = {
 start((data, s) => {
   const open = new Set();
   const card = (x, chosen, full) => {
-    const d = deadline(x), on = chosen.includes(x.code), out = x.avoided.length > 0;
+    const d = deadline(x), risk = caution(x, data), on = chosen.includes(x.code), out = x.avoided.length > 0;
     return `<li class="career${out ? ' avoided' : ''}" data-code="${x.code}">
       <div class="row">
         <div class="what"><h2>${x.name}</h2><p>${x.how}</p>
-          ${x.top ? '<p class="badge">Top 3 match</p>' : ''}${out ? `<p class="badge quiet">You chose to avoid: ${x.avoided.join(', ').toLowerCase()}</p>` : ''}</div>
+          ${x.top ? '<p class="badge">Top 3 match</p>' : ''}${out ? `<p class="badge quiet">You chose to avoid: ${x.avoided.join(', ').toLowerCase()}</p>` : ''}${risk ? `<p class="badge quiet">${risk}</p>` : ''}</div>
         <p class="sign ${d.tone}">${d.text}</p>
         <dl><div><dt>Match</dt><dd>${Math.round(x.fit * 100)}%</dd></div><div><dt>Starting pay</dt><dd>${usd(x.plan.startPay)}</dd></div><div><dt>Training</dt><dd>${x.plan.trainMonths ? `${x.plan.trainMonths} mo` : 'On the job'}</dd></div><div><dt>Cost</dt><dd>${usd(x.plan.cost)}</dd></div></dl>
         <label class="pick"><input type="checkbox" data-pick${on ? ' checked' : ''}${out || (full && !on) ? ' disabled' : ''}>Compare</label>
       </div>
       <details${open.has(x.code) ? ' open' : ''}><summary>Details and program numbers</summary>
         <p>${deadlineNote(x, s)}</p>
-        <p>${exposureNote(x.c, data)}.${x.gaps.length ? ` Skills to build: ${x.gaps.slice(0, 3).join(', ').toLowerCase()}.` : ''}</p>
+        <p>${exposureNote(x.c, data)}: AI could speed up about ${Math.round(x.c.exposure * 100)}% of its tasks, compared with ${Math.round(data.csr.exposure * 100)}% of yours. U.S. jobs, 2025 to 2035: ${outlookText(x).toLowerCase()}.</p>
+        <p>${x.gaps.length ? `Skills to build: ${x.gaps.slice(0, 3).join(', ').toLowerCase()}.` : ''}</p>
         ${x.task ? `<p>Your words came closest to this official task: "${esc(x.task)}"</p>` : ''}
         <p>Training time and cost are the middle of up to three published programs, before aid. Job search is a typical 3 months. Enter a real program's numbers to replace them.</p>
         <div class="edit">${FIELDS.map(([k, l]) => `<label>${l}<input type="number" min="0" max="${EDIT_LIMITS[k]}" id="${x.code}-${k}" data-edit="${k}" value="${x.plan[k]}"></label>`).join('')}</div>
