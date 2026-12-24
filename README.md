@@ -4,6 +4,12 @@
 
 **[Try it here →](https://guptaaarush2018-prog.github.io/Presidential27/)**
 
+**[Watch the demo video](https://github.com/guptaaarush2018-prog/Presidential27/releases/tag/demo-v1)**
+
+![The Compare page, with three careers side by side and a start deadline for each](docs/screenshot-compare.png)
+
+![The Careers page, with the top three matches for a sample worker](docs/screenshot-careers.png)
+
 If you're worried about AI taking your job, "learn a new skill" isn't much help. The harder question is whether you can afford to, and how long you can wait.
 
 This free website answers that. It suggests three careers that use skills you already have, then gives each one a deadline: **the last month you could start training before your savings won't cover it.** The idea is to plan while you still have a paycheck.
