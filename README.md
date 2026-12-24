@@ -2,9 +2,11 @@
 
 **[Try it here →](https://guptaaarush2018-prog.github.io/Presidential27/)**
 
-If you work in customer service and you're worried about AI taking your job, "learn a new skill" isn't much help. The harder question is whether you can afford to, and how long you can wait.
+If you're worried about AI taking your job, "learn a new skill" isn't much help. The harder question is whether you can afford to, and how long you can wait.
 
 This free website answers that. It suggests three careers that use skills you already have, then gives each one a deadline: **the last month you could start training before your savings won't cover it.** The idea is to plan while you still have a paycheck.
+
+It's meant for any worker in that position, but we started with one job: customer service representative, which about 2.7 million people in the U.S. do. That's the only current job the planner covers today. The savings and deadline math doesn't depend on the job, so adding another one means loading its skills and AI exposure data, then choosing and testing the careers that fit it.
 
 Built for the 2026-27 Presidential SI Challenge, Trailblazer track.
 
@@ -92,6 +94,7 @@ We did not see a start deadline for each career on these pages. **To do:** run t
 
 ## Known limits
 
+- **It covers one current job, customer service representative.** The skills, AI exposure and 11 suggested careers were all chosen for that job, so the results won't fit someone in a different one.
 - **Training time and cost come from a small sample:** up to three published programs per career, at list price before aid. Job search time is 3 months for every career, rounded up from a BLS median for office workers. Sources are in [TRAINING_SOURCES.md](TRAINING_SOURCES.md). Users can replace all three.
 - The federal tax figures in `js/money.js` are for 2026, checked December 18, 2026 against [IRS Rev. Proc. 2025-32](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf) and the [Social Security wage base notice](https://www.federalregister.gov/documents/full_text/text/2025/11/03/2025-19763.txt). They need updating for 2027.
 - Unemployment benefits are treated as tax-free, but federal tax applies to them.
