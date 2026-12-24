@@ -1,5 +1,7 @@
 # Can I Afford to Switch?
 
+*In-Browser Local Neural Embeddings, CSP Isolation and Blind Eval Harness*
+
 **[Try it here →](https://guptaaarush2018-prog.github.io/Presidential27/)**
 
 If you're worried about AI taking your job, "learn a new skill" isn't much help. The harder question is whether you can afford to, and how long you can wait.
@@ -52,6 +54,16 @@ GitHub runs `npm test` on every push and checks that `vendor/` matches the publi
 - A Content Security Policy on every page lets it run only code from this site. Only `situation.html` can also contact Hugging Face, which hosts the AI model. Hugging Face can see a visitor's IP address during that download, but not what they typed.
 - The AI runtime is stored in `vendor/`, and the model is fixed to one version, so a change on another server cannot change this site.
 - `npm start` is reachable only from your own computer.
+
+## Design Decisions & Key Technical Takeaways
+
+The official O*NET tasks for each career are turned into vectors once, by `tools/build_vectors.mjs`, and saved in `data/vectors.json`, so the browser only has to run the model on the user's own words. Each vector is stored as 8-bit integers (scale 250) in base64 to keep the file small, and a test checks that every decoded vector still has length close to 1. Because those vectors came from one exact model, `js/match.js` pins the model to a single revision, and the comment there says to rebuild the file if that ever changes.
+
+A description's score for a career is the average similarity of its three closest tasks, not just the single best one. The site's ranking is half skill overlap and half that score, with a similarity of 0.6 or more counting as a full match. If there's no description, or the model fails to load, the ranking falls back to skills alone, so the AI is never required.
+
+The model only downloads when someone presses the match button on `situation.html`. The runtime is copied into `vendor/` from the npm packages (`tools/vendor.mjs`), and CI fails if that copy drifts from the published versions. The security policy blocks code from any other server, inline scripts, inline styles and `eval`. WebAssembly still needs `'wasm-unsafe-eval'`. We also had to turn off Transformers.js's WASM cache, because it loads code through `blob:` URLs, which the policy blocks. `tests/site.test.mjs` checks the policy on every page, checks that no script imports from another site, and fails on any inline `style=` attribute, since the policy would make those vanish without an error.
+
+The blind test was built so the result can't be nudged. `npm run eval:check` finds mistakes in the raters' sheet without showing any AI answers, ties count as misses, and the AI is compared with a keyword matcher on the same tasks rather than only with guessing. Results come with 95% ranges, a sign test of AI against keywords, and how often the two raters agreed (Cohen's kappa). The sheet of people's words is in `.gitignore`. The main takeaway so far is in the test results below: on our own 22 sentences the AI put the right career first 19 times and keyword matching 18 times, so we can't yet claim the model beats the simpler method.
 
 ## Safety
 
